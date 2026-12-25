@@ -126,16 +126,16 @@
         <!-- 메인 콘텐츠 영역 -->
         <main class="flex-1 min-w-0 p-3 sm:p-5 max-w-5xl mx-auto w-full space-y-4">
 
-            <!-- 상단 글귀 칸 (권한 유무 상관없이 모든 사용자에게 표시, 수정·저장은 관리자 전용) -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-2 text-center">
-                <textarea id="home-note-input" rows="2" placeholder="입력해 주세요." class="w-full px-3 py-2 text-xs sm:text-sm font-medium text-center text-slate-800 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-slate-900 resize-none disabled:bg-slate-50 disabled:text-slate-700 disabled:cursor-default"></textarea>
-                <div class="flex justify-center">
-                    <button id="home-note-save-btn" type="button" class="admin-only hidden text-[11px] font-semibold px-3 py-1 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition">저장</button>
-                </div>
-            </div>
-
             <!-- 1. 홈 탭 -->
             <section id="tab-home" class="tab-panel space-y-4">
+                <!-- 상단 글귀 칸 (홈 화면 전용, 권한 유무 무관 표시, 수정·저장은 관리자 전용) -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-2 text-center">
+                    <textarea id="home-note-input" rows="2" placeholder="입력해 주세요." class="w-full px-3 py-2 text-xs sm:text-sm font-medium text-center text-slate-800 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-slate-900 resize-none disabled:bg-slate-50 disabled:text-slate-700 disabled:cursor-default"></textarea>
+                    <div class="flex justify-center">
+                        <button id="home-note-save-btn" type="button" class="admin-only hidden text-[11px] font-semibold px-3 py-1 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition">저장</button>
+                    </div>
+                </div>
+
                 <!-- 요약 지표 (멤버 수, 회계 잔액 2개만 표시) -->
                 <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
                     <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
@@ -689,6 +689,47 @@
                 return result;
             }
 
+            // 출석부 직분 정규화 및 정렬 헬퍼 (남: 부서장 -> 총무 -> 부서원, 여: 자매차장 -> 서기 -> 부서원, 동률 시 이름순)
+            function normalizeRoleForGender(role, gender) {
+                const raw = String(role || '').trim();
+                if (gender === '여') {
+                    if (raw === '자매차장' || raw === '차장') return '자매차장';
+                    if (raw === '서기') return '서기';
+                    return '부서원';
+                }
+                if (raw === '부서장') return '부서장';
+                if (raw === '총무') return '총무';
+                return '부서원';
+            }
+
+            function getRoleRank(role, gender) {
+                const normalized = normalizeRoleForGender(role, gender);
+                if (gender === '여') {
+                    if (normalized === '자매차장') return 0;
+                    if (normalized === '서기') return 1;
+                    return 2;
+                }
+                if (normalized === '부서장') return 0;
+                if (normalized === '총무') return 1;
+                return 2;
+            }
+
+            function getSortedAttendanceMembers(memberList) {
+                return [...memberList].sort((a, b) => {
+                    const genderA = a.gender === '여' ? '여' : '남';
+                    const genderB = b.gender === '여' ? '여' : '남';
+                    if (genderA !== genderB) {
+                        return genderA === '남' ? -1 : 1;
+                    }
+                    const rankA = getRoleRank(a.role, genderA);
+                    const rankB = getRoleRank(b.role, genderB);
+                    if (rankA !== rankB) {
+                        return rankA - rankB;
+                    }
+                    return String(a.name || '').localeCompare(String(b.name || ''), 'ko');
+                });
+            }
+
             // 전역 상태 (모든 변수 명확하게 초기화)
             const nowDate = new Date();
             let currentUser = null;
@@ -710,6 +751,21 @@
             let visitations = safeGetJSON(KEYS.VISITATIONS, []);
             let fellowship = safeGetJSON(KEYS.FELLOWSHIP, []);
             let accounting = safeGetJSON(KEYS.ACCOUNTING, []);
+
+            // 최초 실행 시 직분 정렬 테스트용 샘플 명단 시드
+            if (!Array.isArray(members) || members.length === 0) {
+                members = [
+                    { id: 'seed-m-1', name: '김민준', gender: '남', role: '부서장', salvation: '2018.04.12', phone: '010-1234-5678' },
+                    { id: 'seed-m-2', name: '박서준', gender: '남', role: '총무', salvation: '2019.07.21', phone: '010-2345-6789' },
+                    { id: 'seed-m-3', name: '이도현', gender: '남', role: '부서원', salvation: '2021.03.15', phone: '010-3456-7890' },
+                    { id: 'seed-m-4', name: '정우진', gender: '남', role: '부서원', salvation: '2022.09.04', phone: '010-4567-8901' },
+                    { id: 'seed-f-1', name: '최지현', gender: '여', role: '자매차장', salvation: '2018.11.02', phone: '010-5678-9012' },
+                    { id: 'seed-f-2', name: '한소연', gender: '여', role: '서기', salvation: '2020.06.19', phone: '010-6789-0123' },
+                    { id: 'seed-f-3', name: '강예린', gender: '여', role: '부서원', salvation: '2023.01.28', phone: '010-7890-1234' },
+                    { id: 'seed-f-4', name: '윤서아', gender: '여', role: '부서원', salvation: '2021.12.10', phone: '010-8901-2345' }
+                ];
+                safeSetJSON(KEYS.MEMBERS, members);
+            }
 
             const storedHomeNote = safeGetJSON(KEYS.HOME_NOTE, { text: '' });
             let homeNote = (storedHomeNote && typeof storedHomeNote.text === 'string') ? storedHomeNote.text : '';
@@ -1092,14 +1148,19 @@
                 `;
 
                 let tbody = '';
-                if (members.length === 0) {
+                const sortedMembers = getSortedAttendanceMembers(members);
+                if (sortedMembers.length === 0) {
                     tbody = `<tr><td colspan="${targetDays.length + 2}" class="py-8 text-center text-slate-400 text-xs">명단에서 인원을 등록하면 자동으로 표시됩니다.</td></tr>`;
                 } else if (targetDays.length === 0) {
                     tbody = `<tr><td colspan="2" class="py-8 text-center text-slate-400 text-xs">상단에서 요일(수, 토, 일)을 하나 이상 체크해 주세요.</td></tr>`;
                 } else {
                     const counts = targetDays.map(() => 0);
-                    tbody = members.map(m => {
+                    tbody = sortedMembers.map(m => {
                         const nameBg = m.gender === '여' ? 'bg-rose-200' : 'bg-sky-200';
+                        const normalizedRole = normalizeRoleForGender(m.role, m.gender);
+                        const roleBadge = normalizedRole !== '부서원'
+                            ? `<span class="ml-1 inline-block text-[9px] font-semibold px-1 py-0.2 rounded bg-white/80 text-slate-700 border border-slate-300/70">${escapeHTML(normalizedRole)}</span>`
+                            : '';
                         const noteKey = `${monthKey}_${m.id}`;
                         const noteVal = attNotes[noteKey] || '';
                         const cells = targetDays.map((s, idx) => {
@@ -1112,7 +1173,7 @@
 
                         return `
                             <tr class="border-b border-slate-200">
-                                <td class="sticky-col ${nameBg} border-r border-slate-300 px-2 py-1.5 text-center font-bold whitespace-nowrap">${escapeHTML(m.name)}</td>
+                                <td class="sticky-col ${nameBg} border-r border-slate-300 px-2 py-1.5 text-center font-bold whitespace-nowrap">${escapeHTML(m.name)}${roleBadge}</td>
                                 ${cells}
                                 <td class="px-1.5 py-1">
                                     ${canWrite
@@ -1126,7 +1187,7 @@
 
                     tbody += `
                         <tr class="bg-slate-200 font-bold border-t border-slate-300">
-                            <td class="sticky-col bg-slate-200 border-r border-slate-300 px-2 py-2 text-center whitespace-nowrap">합계 (${members.length})</td>
+                            <td class="sticky-col bg-slate-200 border-r border-slate-300 px-2 py-2 text-center whitespace-nowrap">합계 (${sortedMembers.length})</td>
                             ${counts.map(c => `<td class="border-r border-slate-300 px-1 py-2 text-center">${c}</td>`).join('')}
                             <td class="px-2 py-2"></td>
                         </tr>
@@ -1325,10 +1386,13 @@
                 const headerRow = [`${attMonth}월`, ...targetDays.map(s => `${s.label}(${s.dowName})${attHeaders[s.key] ? ' ' + attHeaders[s.key] : ''}`), '특이사항'];
                 const rows = [headerRow.join('\t')];
 
-                members.forEach(m => {
+                const sortedMembers = getSortedAttendanceMembers(members);
+                sortedMembers.forEach(m => {
                     const noteKey = `${monthKey}_${m.id}`;
                     const vals = targetDays.map(s => attData[`${s.key}_${m.id}`] || '');
-                    rows.push([m.name, ...vals, attNotes[noteKey] || ''].join('\t'));
+                    const normalizedRole = normalizeRoleForGender(m.role, m.gender);
+                    const nameLabel = normalizedRole !== '부서원' ? `${m.name} (${normalizedRole})` : m.name;
+                    rows.push([nameLabel, ...vals, attNotes[noteKey] || ''].join('\t'));
                 });
 
                 const ta = document.createElement('textarea');
