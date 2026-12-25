@@ -20,7 +20,6 @@
             left: 0;
             z-index: 10;
         }
-        /* 백드롭이 숨겨져 있을 때 클릭을 가로채지 않도록 보장 */
         #sidebar-backdrop.hidden {
             display: none !important;
             pointer-events: none !important;
@@ -50,30 +49,23 @@
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
 
-    <!-- 모바일 사이드바 백드롭 (기본 hidden + pointer-events-none) -->
+    <!-- 모바일 사이드바 백드롭 -->
     <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/40 z-30 hidden pointer-events-none lg:hidden" onclick="window.closeSidebar()"></div>
 
-    <!-- 상단 헤더 ('나를 충성되이 여겨' 정가운데 배치) -->
+    <!-- 상단 헤더 ('나를 충성되이 여겨' 정가운데 배치, 실시간 연결 배지 미노출) -->
     <header class="sticky top-0 z-20 bg-white border-b border-slate-200 px-3 sm:px-5 h-12 flex items-center justify-between relative no-print">
-        <!-- 좌측: 모바일 햄버거 버튼 + 클라우드 상태 배지(데스크톱) -->
         <div class="flex items-center gap-2 z-10">
             <button id="menu-toggle-btn" type="button" onclick="window.toggleSidebar()" class="lg:hidden p-2 -ml-2 rounded-lg text-slate-600 hover:bg-slate-100 active:bg-slate-200 transition" aria-label="메뉴 열기">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
             </button>
-            <span id="cloud-status-badge" class="hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
-                <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
-                <span>로컬 모드</span>
-            </span>
         </div>
 
-        <!-- 정가운데: 나를 충성되이 여겨 타이틀 -->
         <div class="absolute left-1/2 -translate-x-1/2 flex items-center pointer-events-none">
             <span class="text-base sm:text-xl font-extrabold tracking-wide bg-gradient-to-r from-slate-900 via-indigo-800 to-slate-900 bg-clip-text text-transparent whitespace-nowrap drop-shadow-sm">나를 충성되이 여겨</span>
         </div>
 
-        <!-- 우측: 로그인 / 사용자 배지 -->
         <div class="flex items-center gap-1.5 z-10">
             <span id="user-badge" class="hidden text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap max-w-[120px] sm:max-w-none truncate"></span>
             <button id="login-open-btn" type="button" onclick="window.openLoginModal()" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition whitespace-nowrap">로그인</button>
@@ -114,11 +106,7 @@
                     <span>🔐</span><span>권한 관리</span>
                 </button>
             </nav>
-            <div class="p-3 border-t border-slate-100 space-y-1.5">
-                <div id="sidebar-cloud-status" class="flex items-center gap-1.5 text-[10px] font-semibold text-slate-500">
-                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
-                    <span>로컬 저장소 사용 중</span>
-                </div>
+            <div class="p-3 border-t border-slate-100">
                 <p class="text-[10px] text-slate-400">업데이트나 기기 변경 시에도 데이터가 안전하게 보존됩니다.</p>
             </div>
         </aside>
@@ -128,7 +116,7 @@
 
             <!-- 1. 홈 탭 -->
             <section id="tab-home" class="tab-panel space-y-4">
-                <!-- 상단 글귀 칸 (홈 화면 전용, 권한 유무 무관 표시, 수정·저장은 관리자 전용) -->
+                <!-- 홈 전용 상단 글귀 칸 (권한 유무 무관 표시, 수정·저장은 관리자 전용) -->
                 <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-2 text-center">
                     <textarea id="home-note-input" rows="2" placeholder="입력해 주세요." class="w-full px-3 py-2 text-xs sm:text-sm font-medium text-center text-slate-800 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-slate-900 resize-none disabled:bg-slate-50 disabled:text-slate-700 disabled:cursor-default"></textarea>
                     <div class="flex justify-center">
@@ -136,7 +124,7 @@
                     </div>
                 </div>
 
-                <!-- 요약 지표 (멤버 수, 회계 잔액 2개만 표시) -->
+                <!-- 요약 지표 -->
                 <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
                     <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
                         <p class="text-[11px] font-medium text-slate-500">멤버 수</p>
@@ -190,7 +178,7 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-600 mb-1">직분/역할</label>
-                            <input id="m-role" type="text" placeholder="예: 임원, 일반" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:border-slate-900">
+                            <input id="m-role" type="text" placeholder="예: 부서장, 총무, 자매차장, 서기, 부서원" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:border-slate-900">
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-600 mb-1">구원생일</label>
@@ -538,12 +526,11 @@
         </div>
     </div>
 
-    <!-- 핵심 앱 스크립트 (Firebase 로드 실패/오프라인에도 100% 독립 동작) -->
+    <!-- 핵심 앱 스크립트 -->
     <script>
         (function () {
             'use strict';
 
-            // 고정 localStorage 키
             const KEYS = {
                 AUTO_LOGIN: 'dept_auto_login_user',
                 PERM_USERS: 'dept_permissions',
@@ -563,56 +550,23 @@
                 try {
                     const raw = localStorage.getItem(key);
                     return raw ? JSON.parse(raw) : fallback;
-                } catch (e) {
+                } catch (_e) {
                     return fallback;
                 }
             }
             function safeSetJSON(key, value) {
                 try {
                     localStorage.setItem(key, JSON.stringify(value));
-                } catch (e) {}
+                } catch (_e) {}
             }
             function safeRemove(key) {
                 try {
                     localStorage.removeItem(key);
-                } catch (e) {}
+                } catch (_e) {}
             }
 
-            // 클라우드 저장 훅 (Firebase 초기화 시 연결됨)
             let cloudSaver = function () {};
-
-            function setCloudBadge(mode, text) {
-                const topBadge = document.getElementById('cloud-status-badge');
-                const sideStatus = document.getElementById('sidebar-cloud-status');
-                if (mode === 'synced') {
-                    if (topBadge) {
-                        topBadge.className = 'hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
-                        topBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>${text || '클라우드 저장됨'}</span>`;
-                    }
-                    if (sideStatus) {
-                        sideStatus.className = 'flex items-center gap-1.5 text-[10px] font-semibold text-emerald-700';
-                        sideStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>${text || '클라우드 실시간 동기화 중'}</span>`;
-                    }
-                } else if (mode === 'syncing') {
-                    if (topBadge) {
-                        topBadge.className = 'hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
-                        topBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span><span>${text || '동기화 중'}</span>`;
-                    }
-                    if (sideStatus) {
-                        sideStatus.className = 'flex items-center gap-1.5 text-[10px] font-semibold text-amber-700';
-                        sideStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span><span>${text || '동기화 중...'}</span>`;
-                    }
-                } else {
-                    if (topBadge) {
-                        topBadge.className = 'hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200';
-                        topBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span><span>${text || '로컬 모드'}</span>`;
-                    }
-                    if (sideStatus) {
-                        sideStatus.className = 'flex items-center gap-1.5 text-[10px] font-semibold text-slate-500';
-                        sideStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span><span>${text || '로컬 저장소 사용 중'}</span>`;
-                    }
-                }
-            }
+            let cloudUserSync = function () {};
 
             let toastTimer = null;
             function showToast(msg) {
@@ -631,8 +585,8 @@
                     .replace(/>/g, '&gt;')
                     .replace(/"/g, '&quot;');
             }
-            function genId() {
-                return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+            function makeUserDocId(name, pin) {
+                return encodeURIComponent(`${String(name || '').trim()}_${String(pin || '').trim()}`);
             }
             function getTodayStr() {
                 const d = new Date();
@@ -658,21 +612,9 @@
             }
 
             const DOW_STYLES = {
-                3: {
-                    name: '수',
-                    headerBg: 'bg-emerald-100 text-emerald-800',
-                    cellBg: 'bg-emerald-50/60 hover:bg-emerald-100/70'
-                },
-                6: {
-                    name: '토',
-                    headerBg: 'bg-indigo-100 text-indigo-800',
-                    cellBg: 'bg-indigo-50/60 hover:bg-indigo-100/70'
-                },
-                0: {
-                    name: '일',
-                    headerBg: 'bg-rose-100 text-rose-800',
-                    cellBg: 'bg-rose-50/60 hover:bg-rose-100/70'
-                }
+                3: { name: '수', headerBg: 'bg-emerald-100 text-emerald-800', cellBg: 'bg-emerald-50/60 hover:bg-emerald-100/70' },
+                6: { name: '토', headerBg: 'bg-indigo-100 text-indigo-800', cellBg: 'bg-indigo-50/60 hover:bg-indigo-100/70' },
+                0: { name: '일', headerBg: 'bg-rose-100 text-rose-800', cellBg: 'bg-rose-50/60 hover:bg-rose-100/70' }
             };
 
             function getSelectedDaysInMonth(year, month, selectedDows) {
@@ -689,7 +631,7 @@
                 return result;
             }
 
-            // 출석부 직분 정규화 및 정렬 헬퍼 (남: 부서장 -> 총무 -> 부서원, 여: 자매차장 -> 서기 -> 부서원, 동률 시 이름순)
+            // 출석부 직분 정규화 및 정렬 (남: 부서장 -> 총무 -> 부서원, 여: 자매차장 -> 서기 -> 부서원, 이름순)
             function normalizeRoleForGender(role, gender) {
                 const raw = String(role || '').trim();
                 if (gender === '여') {
@@ -718,19 +660,14 @@
                 return [...memberList].sort((a, b) => {
                     const genderA = a.gender === '여' ? '여' : '남';
                     const genderB = b.gender === '여' ? '여' : '남';
-                    if (genderA !== genderB) {
-                        return genderA === '남' ? -1 : 1;
-                    }
+                    if (genderA !== genderB) return genderA === '남' ? -1 : 1;
                     const rankA = getRoleRank(a.role, genderA);
                     const rankB = getRoleRank(b.role, genderB);
-                    if (rankA !== rankB) {
-                        return rankA - rankB;
-                    }
+                    if (rankA !== rankB) return rankA - rankB;
                     return String(a.name || '').localeCompare(String(b.name || ''), 'ko');
                 });
             }
 
-            // 전역 상태 (모든 변수 명확하게 초기화)
             const nowDate = new Date();
             let currentUser = null;
             let activeTab = 'home';
@@ -739,7 +676,7 @@
             let selectedDate = getTodayStr();
             let attYear = nowDate.getFullYear();
             let attMonth = nowDate.getMonth() + 1;
-            const attSelectedDows = new Set([6]); // 토요일 기본 체크
+            const attSelectedDows = new Set([6]);
             const openFellowshipIds = new Set();
             const editingIds = { event: null, member: null, visitation: null, fellowship: null, accounting: null };
             let pendingDelete = null;
@@ -752,17 +689,14 @@
             let fellowship = safeGetJSON(KEYS.FELLOWSHIP, []);
             let accounting = safeGetJSON(KEYS.ACCOUNTING, []);
 
-            // 최초 실행 시 직분 정렬 테스트용 샘플 명단 시드
             if (!Array.isArray(members) || members.length === 0) {
                 members = [
                     { id: 'seed-m-1', name: '김민준', gender: '남', role: '부서장', salvation: '2018.04.12', phone: '010-1234-5678' },
                     { id: 'seed-m-2', name: '박서준', gender: '남', role: '총무', salvation: '2019.07.21', phone: '010-2345-6789' },
                     { id: 'seed-m-3', name: '이도현', gender: '남', role: '부서원', salvation: '2021.03.15', phone: '010-3456-7890' },
-                    { id: 'seed-m-4', name: '정우진', gender: '남', role: '부서원', salvation: '2022.09.04', phone: '010-4567-8901' },
                     { id: 'seed-f-1', name: '최지현', gender: '여', role: '자매차장', salvation: '2018.11.02', phone: '010-5678-9012' },
                     { id: 'seed-f-2', name: '한소연', gender: '여', role: '서기', salvation: '2020.06.19', phone: '010-6789-0123' },
-                    { id: 'seed-f-3', name: '강예린', gender: '여', role: '부서원', salvation: '2023.01.28', phone: '010-7890-1234' },
-                    { id: 'seed-f-4', name: '윤서아', gender: '여', role: '부서원', salvation: '2021.12.10', phone: '010-8901-2345' }
+                    { id: 'seed-f-3', name: '강예린', gender: '여', role: '부서원', salvation: '2023.01.28', phone: '010-7890-1234' }
                 ];
                 safeSetJSON(KEYS.MEMBERS, members);
             }
@@ -781,7 +715,6 @@
                 cloudSaver('attendance', payload);
             }
 
-            // 3단계 권한 헬퍼
             function isAdmin() {
                 return Boolean(currentUser && currentUser.isAdmin);
             }
@@ -798,7 +731,6 @@
                 return Boolean(u && u.approved && u.canWrite);
             }
 
-            // 모달 & 사이드바 제어
             function openModal(id) {
                 const el = document.getElementById(id);
                 if (!el) return;
@@ -816,17 +748,13 @@
                 const sidebar = document.getElementById('sidebar');
                 const backdrop = document.getElementById('sidebar-backdrop');
                 if (sidebar) sidebar.classList.remove('-translate-x-full');
-                if (backdrop) {
-                    backdrop.classList.remove('hidden', 'pointer-events-none');
-                }
+                if (backdrop) backdrop.classList.remove('hidden', 'pointer-events-none');
             }
             function closeSidebar() {
                 const sidebar = document.getElementById('sidebar');
                 const backdrop = document.getElementById('sidebar-backdrop');
                 if (sidebar) sidebar.classList.add('-translate-x-full');
-                if (backdrop) {
-                    backdrop.classList.add('hidden', 'pointer-events-none');
-                }
+                if (backdrop) backdrop.classList.add('hidden', 'pointer-events-none');
             }
             function toggleSidebar() {
                 const sidebar = document.getElementById('sidebar');
@@ -835,7 +763,6 @@
                 else closeSidebar();
             }
 
-            // UI 권한 반영 (권한별 사이드바 메뉴 엄격 제어)
             function updateAuthUI() {
                 const badge = document.getElementById('user-badge');
                 const loginBtn = document.getElementById('login-open-btn');
@@ -858,43 +785,30 @@
                 } else {
                     if (badge) badge.classList.add('hidden');
                     if (loginBtn) loginBtn.classList.remove('hidden');
-                    if (logoutBtn) logoutBtn.classList.remove('hidden');
                     if (logoutBtn) logoutBtn.classList.add('hidden');
                 }
 
-                // 관리자 전용 (권한 관리 메뉴, 홈 상단 메모 저장 버튼)
                 document.querySelectorAll('.admin-only').forEach(el => {
                     el.classList.toggle('hidden', !admin);
-                    if (el.classList.contains('nav-btn')) {
-                        el.style.display = admin ? '' : 'none';
-                    }
+                    if (el.classList.contains('nav-btn')) el.style.display = admin ? '' : 'none';
                 });
 
-                // 관리자 또는 승인된 사용자만 일반 메뉴 표시 (비로그인 게스트 & 미승인자는 심방내용만 표시)
                 const canSeeAllMenus = admin || approved;
                 document.querySelectorAll('.menu-restricted').forEach(el => {
                     el.classList.toggle('hidden', !canSeeAllMenus);
-                    if (el.classList.contains('nav-btn')) {
-                        el.style.display = canSeeAllMenus ? '' : 'none';
-                    }
+                    if (el.classList.contains('nav-btn')) el.style.display = canSeeAllMenus ? '' : 'none';
                 });
 
-                // 쓰기 권한 (추가/수정/삭제 버튼)
-                document.querySelectorAll('.write-only').forEach(el => {
-                    el.classList.toggle('hidden', !canWrite);
-                });
-                document.querySelectorAll('.write-only-col').forEach(el => {
-                    el.classList.toggle('hidden', !canWrite);
-                });
+                document.querySelectorAll('.write-only').forEach(el => el.classList.toggle('hidden', !canWrite));
+                document.querySelectorAll('.write-only-col').forEach(el => el.classList.toggle('hidden', !canWrite));
             }
 
-            // 전역 네비게이션 함수 (권한별 접근 엄격 차단)
             function switchTab(tab) {
                 const admin = isAdmin();
                 const approved = isApprovedUser();
 
                 if (tab === 'permissions' && !admin) {
-                    tab = (admin || approved) ? 'home' : 'visitations';
+                    tab = approved ? 'home' : 'visitations';
                 } else if (!admin && !approved && tab !== 'visitations') {
                     tab = 'visitations';
                 }
@@ -906,8 +820,10 @@
 
                 document.querySelectorAll('.nav-btn').forEach(btn => {
                     const active = btn.dataset.tab === tab;
-                    btn.classList.toggle('bg-slate-900', active);
-                    btn.classList.toggle('text-white', active);
+                    btn.classList.toggle('bg-indigo-50', active);
+                    btn.classList.toggle('text-indigo-700', active);
+                    btn.classList.toggle('border', active);
+                    btn.classList.toggle('border-indigo-200/80', active);
                     btn.classList.toggle('text-slate-700', !active);
                     btn.classList.toggle('hover:bg-slate-100', !active);
                 });
@@ -916,7 +832,6 @@
                 renderAll();
             }
 
-            // 전역 노출 (인라인 onclick 대응)
             window.navigateTo = switchTab;
             window.openSidebar = openSidebar;
             window.closeSidebar = closeSidebar;
@@ -933,7 +848,6 @@
                 showToast('로그아웃되었습니다.');
             };
 
-            // 렌더링 함수들
             function renderHome() {
                 const noteInput = document.getElementById('home-note-input');
                 if (noteInput) {
@@ -949,7 +863,6 @@
                 const statBalance = document.getElementById('stat-balance');
                 if (statBalance) statBalance.textContent = formatKRW(inc - exp);
 
-                // 예정된 일정: 오늘 ~ +28일 이내 날짜순
                 const startOfToday = new Date();
                 startOfToday.setHours(0, 0, 0, 0);
                 const endOfFourWeeks = new Date(startOfToday);
@@ -973,8 +886,8 @@
                         evEl.innerHTML = `<li class="text-[11px] text-slate-400 py-3 text-center">예정된 일정이 없습니다.</li>`;
                     } else {
                         evEl.innerHTML = upcoming.map(e => {
-                            const [y, m, d] = String(e.date).split('-').map(Number);
-                            const evDate = new Date(y, m - 1, d);
+                            const [, m, d] = String(e.date).split('-').map(Number);
+                            const evDate = new Date(Number(e.date.slice(0, 4)), m - 1, d);
                             const diffDays = Math.round((evDate.getTime() - startOfToday.getTime()) / 86400000);
                             const dDayLabel = diffDays === 0 ? 'D-Day' : `D-${diffDays}`;
                             const dDayClass = diffDays === 0
@@ -1029,9 +942,7 @@
                 const todayStr = getTodayStr();
 
                 let html = '';
-                for (let i = 0; i < firstDay; i++) {
-                    html += `<div class="h-12 sm:h-16 rounded-lg bg-slate-50/50"></div>`;
-                }
+                for (let i = 0; i < firstDay; i++) html += `<div class="h-12 sm:h-16 rounded-lg bg-slate-50/50"></div>`;
                 for (let day = 1; day <= lastDate; day++) {
                     const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
                     const dayEvents = events.filter(e => e.date === dateStr);
@@ -1081,7 +992,7 @@
                     listEl.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-400">등록된 인원이 없습니다.</div>`;
                     return;
                 }
-                listEl.innerHTML = members.map(m => {
+                listEl.innerHTML = getSortedAttendanceMembers(members).map(m => {
                     const bg = m.gender === '여' ? 'bg-rose-50 border-rose-100' : 'bg-sky-50 border-sky-100';
                     const phoneText = m.phone ? formatPhoneKR(m.phone) : '';
                     return `
@@ -1375,7 +1286,7 @@
                     document.body.removeChild(a);
                     URL.revokeObjectURL(url);
                     showToast('Excel 파일 다운로드가 시작되었습니다.');
-                } catch (e) {
+                } catch (_e) {
                     showToast('다운로드가 제한된 환경입니다. "표 복사"를 이용해 주세요.');
                 }
             }
@@ -1402,27 +1313,22 @@
                 try {
                     document.execCommand('copy');
                     showToast('출석부가 복사되었습니다. 엑셀이나 카톡에 붙여넣기 하세요.');
-                } catch (e) {
+                } catch (_e) {
                     showToast('복사에 실패했습니다.');
                 }
                 document.body.removeChild(ta);
             }
 
             function bindEvents() {
-                // 홈 한 줄 메모 저장 (관리자 전용)
-                const homeNoteSaveBtn = document.getElementById('home-note-save-btn');
-                if (homeNoteSaveBtn) {
-                    homeNoteSaveBtn.addEventListener('click', () => {
-                        if (!isAdmin()) return;
-                        const noteInput = document.getElementById('home-note-input');
-                        homeNote = noteInput ? noteInput.value.trim() : '';
-                        safeSetJSON(KEYS.HOME_NOTE, { text: homeNote });
-                        cloudSaver('home_note', { text: homeNote });
-                        showToast('저장되었습니다.');
-                    });
-                }
+                document.getElementById('home-note-save-btn')?.addEventListener('click', () => {
+                    if (!isAdmin()) return;
+                    const noteInput = document.getElementById('home-note-input');
+                    homeNote = noteInput ? noteInput.value.trim() : '';
+                    safeSetJSON(KEYS.HOME_NOTE, { text: homeNote });
+                    cloudSaver('home_note', { text: homeNote });
+                    showToast('저장되었습니다.');
+                });
 
-                // 출석부 내보내기
                 document.getElementById('copy-att-btn')?.addEventListener('click', copyAttendanceTable);
                 document.getElementById('export-excel-btn')?.addEventListener('click', exportAttendanceExcel);
                 document.getElementById('export-pdf-btn')?.addEventListener('click', () => {
@@ -1430,7 +1336,6 @@
                     window.print();
                 });
 
-                // 로그인 폼
                 document.getElementById('login-close-btn')?.addEventListener('click', () => closeModal('login-modal'));
                 document.getElementById('login-form')?.addEventListener('submit', (e) => {
                     e.preventDefault();
@@ -1451,11 +1356,18 @@
                             }
                             currentUser = { name: existing.name, isAdmin: false };
                         } else {
-                            // 최초 접속 일반 사용자 자동 등록 (미승인 · 심방내용만 조회)
-                            const newUser = { id: genId(), name, pin, approved: false, canWrite: false };
+                            const newUser = {
+                                id: makeUserDocId(name, pin),
+                                name,
+                                pin,
+                                approved: false,
+                                canWrite: false,
+                                updatedAt: Date.now()
+                            };
                             permUsers.push(newUser);
                             safeSetJSON(KEYS.PERM_USERS, permUsers);
                             cloudSaver('permissions', permUsers);
+                            cloudUserSync(newUser);
                             currentUser = { name: newUser.name, isAdmin: false };
                         }
                     }
@@ -1473,36 +1385,15 @@
                     showToast(`${currentUser.name}님 환영합니다.`);
                 });
 
-                // 캘린더 컨트롤
-                document.getElementById('cal-year-select')?.addEventListener('change', (e) => {
-                    calYear = Number(e.target.value);
-                    renderCalendar();
-                });
-                document.getElementById('cal-prev-btn')?.addEventListener('click', () => {
-                    calMonth--;
-                    if (calMonth < 0) { calMonth = 11; calYear--; }
-                    renderCalendar();
-                });
-                document.getElementById('cal-next-btn')?.addEventListener('click', () => {
-                    calMonth++;
-                    if (calMonth > 11) { calMonth = 0; calYear++; }
-                    renderCalendar();
-                });
-                document.getElementById('cal-today-btn')?.addEventListener('click', () => {
-                    const now = new Date();
-                    calYear = now.getFullYear();
-                    calMonth = now.getMonth();
-                    selectedDate = getTodayStr();
-                    renderCalendar();
-                });
+                document.getElementById('cal-year-select')?.addEventListener('change', (e) => { calYear = Number(e.target.value); renderCalendar(); });
+                document.getElementById('cal-prev-btn')?.addEventListener('click', () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); });
+                document.getElementById('cal-next-btn')?.addEventListener('click', () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); });
+                document.getElementById('cal-today-btn')?.addEventListener('click', () => { const now = new Date(); calYear = now.getFullYear(); calMonth = now.getMonth(); selectedDate = getTodayStr(); renderCalendar(); });
 
-                // 캘린더 스와이프
                 let touchStartX = 0;
                 const swipeArea = document.getElementById('cal-swipe-area');
                 if (swipeArea) {
-                    swipeArea.addEventListener('touchstart', (e) => {
-                        touchStartX = e.changedTouches[0].screenX;
-                    }, { passive: true });
+                    swipeArea.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
                     swipeArea.addEventListener('touchend', (e) => {
                         const dx = e.changedTouches[0].screenX - touchStartX;
                         if (Math.abs(dx) > 50) {
@@ -1542,7 +1433,7 @@
                         if (idx !== -1) events[idx] = { ...events[idx], date, title };
                         editingIds.event = null;
                     } else {
-                        events.push({ id: genId(), date, title });
+                        events.push({ id: makeUserDocId(date, title) + '_' + Date.now().toString(36), date, title });
                     }
                     safeSetJSON(KEYS.EVENTS, events);
                     cloudSaver('events', events);
@@ -1552,22 +1443,11 @@
                     showToast('일정이 저장되었습니다.');
                 });
 
-                // 명단 폼
                 const memberForm = document.getElementById('member-form');
                 const memberPhoneInput = document.getElementById('m-phone');
-                memberPhoneInput?.addEventListener('input', (e) => {
-                    e.target.value = formatPhoneKR(e.target.value);
-                });
-                document.getElementById('toggle-member-form-btn')?.addEventListener('click', () => {
-                    editingIds.member = null;
-                    memberForm?.reset();
-                    memberForm?.classList.toggle('hidden');
-                });
-                document.getElementById('cancel-member-form-btn')?.addEventListener('click', () => {
-                    editingIds.member = null;
-                    memberForm?.reset();
-                    memberForm?.classList.add('hidden');
-                });
+                memberPhoneInput?.addEventListener('input', (e) => { e.target.value = formatPhoneKR(e.target.value); });
+                document.getElementById('toggle-member-form-btn')?.addEventListener('click', () => { editingIds.member = null; memberForm?.reset(); memberForm?.classList.toggle('hidden'); });
+                document.getElementById('cancel-member-form-btn')?.addEventListener('click', () => { editingIds.member = null; memberForm?.reset(); memberForm?.classList.add('hidden'); });
                 memberForm?.addEventListener('submit', (e) => {
                     e.preventDefault();
                     if (!hasWritePermission()) return;
@@ -1583,7 +1463,7 @@
                         if (idx !== -1) members[idx] = { ...members[idx], ...payload };
                         editingIds.member = null;
                     } else {
-                        members.push({ id: genId(), ...payload });
+                        members.push({ id: 'm_' + Date.now().toString(36), ...payload });
                     }
                     safeSetJSON(KEYS.MEMBERS, members);
                     cloudSaver('members', members);
@@ -1593,15 +1473,8 @@
                     showToast('인원 정보가 저장되었습니다.');
                 });
 
-                // 출석부 컨트롤 및 셀 입력
-                document.getElementById('att-year-select')?.addEventListener('change', (e) => {
-                    attYear = Number(e.target.value);
-                    renderAttendance();
-                });
-                document.getElementById('att-month-select')?.addEventListener('change', (e) => {
-                    attMonth = Number(e.target.value);
-                    renderAttendance();
-                });
+                document.getElementById('att-year-select')?.addEventListener('change', (e) => { attYear = Number(e.target.value); renderAttendance(); });
+                document.getElementById('att-month-select')?.addEventListener('change', (e) => { attMonth = Number(e.target.value); renderAttendance(); });
                 document.querySelectorAll('.att-dow-chk').forEach(chk => {
                     chk.addEventListener('change', () => {
                         const dow = Number(chk.value);
@@ -1614,29 +1487,18 @@
                 document.getElementById('attendance-table')?.addEventListener('click', (e) => {
                     const cell = e.target.closest('.att-cell');
                     if (!cell || !hasWritePermission()) return;
-                    const memberId = cell.dataset.attMember;
-                    const memberName = cell.dataset.attName;
-                    const dateKey = cell.dataset.attDate;
-                    const dateLabel = cell.dataset.attLabel;
-                    const cellKey = `${dateKey}_${memberId}`;
+                    const cellKey = `${cell.dataset.attDate}_${cell.dataset.attMember}`;
                     pendingAttCell = { key: cellKey };
-                    document.getElementById('att-cell-title').textContent = `${memberName} · ${dateLabel}`;
+                    document.getElementById('att-cell-title').textContent = `${cell.dataset.attName} · ${cell.dataset.attLabel}`;
                     document.getElementById('att-cell-input').value = attData[cellKey] || '';
                     openModal('att-cell-modal');
                 });
                 document.getElementById('attendance-table')?.addEventListener('change', (e) => {
                     if (!hasWritePermission()) return;
                     const hInput = e.target.closest('.att-header-input');
-                    if (hInput) {
-                        attHeaders[hInput.dataset.attHeader] = hInput.value.trim();
-                        saveAttendanceStore();
-                        return;
-                    }
+                    if (hInput) { attHeaders[hInput.dataset.attHeader] = hInput.value.trim(); saveAttendanceStore(); return; }
                     const nInput = e.target.closest('.att-note-input');
-                    if (nInput) {
-                        attNotes[nInput.dataset.noteKey] = nInput.value.trim();
-                        saveAttendanceStore();
-                    }
+                    if (nInput) { attNotes[nInput.dataset.noteKey] = nInput.value.trim(); saveAttendanceStore(); }
                 });
 
                 document.getElementById('att-cell-close-btn')?.addEventListener('click', () => closeModal('att-cell-modal'));
@@ -1662,34 +1524,18 @@
                     renderAttendance();
                 });
 
-                // 심방내용 폼
                 const vForm = document.getElementById('visitation-form');
-                document.getElementById('toggle-visitation-form-btn')?.addEventListener('click', () => {
-                    editingIds.visitation = null;
-                    vForm?.reset();
-                    document.getElementById('v-date').value = getTodayStr();
-                    vForm?.classList.toggle('hidden');
-                });
-                document.getElementById('cancel-visitation-form-btn')?.addEventListener('click', () => {
-                    editingIds.visitation = null;
-                    vForm?.reset();
-                    vForm?.classList.add('hidden');
-                });
+                document.getElementById('toggle-visitation-form-btn')?.addEventListener('click', () => { editingIds.visitation = null; vForm?.reset(); document.getElementById('v-date').value = getTodayStr(); vForm?.classList.toggle('hidden'); });
+                document.getElementById('cancel-visitation-form-btn')?.addEventListener('click', () => { editingIds.visitation = null; vForm?.reset(); vForm?.classList.add('hidden'); });
                 vForm?.addEventListener('submit', (e) => {
                     e.preventDefault();
                     if (!hasWritePermission()) return;
-                    const payload = {
-                        date: document.getElementById('v-date').value,
-                        target: document.getElementById('v-target').value.trim(),
-                        content: document.getElementById('v-content').value.trim()
-                    };
+                    const payload = { date: document.getElementById('v-date').value, target: document.getElementById('v-target').value.trim(), content: document.getElementById('v-content').value.trim() };
                     if (editingIds.visitation) {
                         const idx = visitations.findIndex(x => x.id === editingIds.visitation);
                         if (idx !== -1) visitations[idx] = { ...visitations[idx], ...payload };
                         editingIds.visitation = null;
-                    } else {
-                        visitations.unshift({ id: genId(), ...payload });
-                    }
+                    } else visitations.unshift({ id: 'v_' + Date.now().toString(36), ...payload });
                     safeSetJSON(KEYS.VISITATIONS, visitations);
                     cloudSaver('visitations', visitations);
                     e.target.reset();
@@ -1699,34 +1545,18 @@
                     showToast('심방기록이 저장되었습니다.');
                 });
 
-                // 교제록 폼 & 아코디언
                 const fForm = document.getElementById('fellowship-form');
-                document.getElementById('toggle-fellowship-form-btn')?.addEventListener('click', () => {
-                    editingIds.fellowship = null;
-                    fForm?.reset();
-                    document.getElementById('f-date').value = getTodayStr();
-                    fForm?.classList.toggle('hidden');
-                });
-                document.getElementById('cancel-fellowship-form-btn')?.addEventListener('click', () => {
-                    editingIds.fellowship = null;
-                    fForm?.reset();
-                    fForm?.classList.add('hidden');
-                });
+                document.getElementById('toggle-fellowship-form-btn')?.addEventListener('click', () => { editingIds.fellowship = null; fForm?.reset(); document.getElementById('f-date').value = getTodayStr(); fForm?.classList.toggle('hidden'); });
+                document.getElementById('cancel-fellowship-form-btn')?.addEventListener('click', () => { editingIds.fellowship = null; fForm?.reset(); fForm?.classList.add('hidden'); });
                 fForm?.addEventListener('submit', (e) => {
                     e.preventDefault();
                     if (!hasWritePermission()) return;
-                    const payload = {
-                        date: document.getElementById('f-date').value,
-                        title: document.getElementById('f-title').value.trim(),
-                        content: document.getElementById('f-content').value.trim()
-                    };
+                    const payload = { date: document.getElementById('f-date').value, title: document.getElementById('f-title').value.trim(), content: document.getElementById('f-content').value.trim() };
                     if (editingIds.fellowship) {
                         const idx = fellowship.findIndex(x => x.id === editingIds.fellowship);
                         if (idx !== -1) fellowship[idx] = { ...fellowship[idx], ...payload };
                         editingIds.fellowship = null;
-                    } else {
-                        fellowship.unshift({ id: genId(), ...payload });
-                    }
+                    } else fellowship.unshift({ id: 'f_' + Date.now().toString(36), ...payload });
                     safeSetJSON(KEYS.FELLOWSHIP, fellowship);
                     cloudSaver('fellowship', fellowship);
                     e.target.reset();
@@ -1744,35 +1574,18 @@
                     renderFellowship();
                 });
 
-                // 회계 장부 폼
                 const aForm = document.getElementById('accounting-form');
-                document.getElementById('toggle-acc-form-btn')?.addEventListener('click', () => {
-                    editingIds.accounting = null;
-                    aForm?.reset();
-                    document.getElementById('a-date').value = getTodayStr();
-                    aForm?.classList.toggle('hidden');
-                });
-                document.getElementById('cancel-acc-form-btn')?.addEventListener('click', () => {
-                    editingIds.accounting = null;
-                    aForm?.reset();
-                    aForm?.classList.add('hidden');
-                });
+                document.getElementById('toggle-acc-form-btn')?.addEventListener('click', () => { editingIds.accounting = null; aForm?.reset(); document.getElementById('a-date').value = getTodayStr(); aForm?.classList.toggle('hidden'); });
+                document.getElementById('cancel-acc-form-btn')?.addEventListener('click', () => { editingIds.accounting = null; aForm?.reset(); aForm?.classList.add('hidden'); });
                 aForm?.addEventListener('submit', (e) => {
                     e.preventDefault();
                     if (!hasWritePermission()) return;
-                    const payload = {
-                        date: document.getElementById('a-date').value,
-                        type: document.getElementById('a-type').value,
-                        item: document.getElementById('a-item').value.trim(),
-                        amount: Number(document.getElementById('a-amount').value) || 0
-                    };
+                    const payload = { date: document.getElementById('a-date').value, type: document.getElementById('a-type').value, item: document.getElementById('a-item').value.trim(), amount: Number(document.getElementById('a-amount').value) || 0 };
                     if (editingIds.accounting) {
                         const idx = accounting.findIndex(x => x.id === editingIds.accounting);
                         if (idx !== -1) accounting[idx] = { ...accounting[idx], ...payload };
                         editingIds.accounting = null;
-                    } else {
-                        accounting.unshift({ id: genId(), ...payload });
-                    }
+                    } else accounting.unshift({ id: 'a_' + Date.now().toString(36), ...payload });
                     safeSetJSON(KEYS.ACCOUNTING, accounting);
                     cloudSaver('accounting', accounting);
                     e.target.reset();
@@ -1782,25 +1595,28 @@
                     showToast('회계 내역이 저장되었습니다.');
                 });
 
-                // 권한 관리
                 document.getElementById('perm-user-form')?.addEventListener('submit', (e) => {
                     e.preventDefault();
                     if (!isAdmin()) return;
                     const name = document.getElementById('pu-name').value.trim();
                     const pin = document.getElementById('pu-pin').value.trim();
                     if (!name || !pin) return;
-                    const existing = permUsers.find(u => u.name === name);
-                    if (existing) {
-                        existing.pin = pin;
+                    let targetUser = permUsers.find(u => u.name === name);
+                    if (targetUser) {
+                        targetUser.pin = pin;
+                        targetUser.updatedAt = Date.now();
                     } else {
-                        permUsers.push({ id: genId(), name, pin, approved: false, canWrite: false });
+                        targetUser = { id: makeUserDocId(name, pin), name, pin, approved: false, canWrite: false, updatedAt: Date.now() };
+                        permUsers.push(targetUser);
                     }
                     safeSetJSON(KEYS.PERM_USERS, permUsers);
                     cloudSaver('permissions', permUsers);
+                    cloudUserSync(targetUser);
                     e.target.reset();
                     renderPermissions();
                     showToast('계정이 저장되었습니다.');
                 });
+
                 document.getElementById('perm-users-list')?.addEventListener('click', (e) => {
                     const btn = e.target.closest('.perm-toggle-btn');
                     if (!btn || !isAdmin()) return;
@@ -1808,16 +1624,16 @@
                     if (!u) return;
                     const field = btn.dataset.permField === 'approved' ? 'approved' : 'canWrite';
                     u[field] = !u[field];
-                    // 입력 가능 ON -> 전체 메뉴 자동 ON / 전체 메뉴 OFF -> 입력 가능 자동 OFF
                     if (field === 'canWrite' && u.canWrite) u.approved = true;
                     if (field === 'approved' && !u.approved) u.canWrite = false;
+                    u.updatedAt = Date.now();
                     safeSetJSON(KEYS.PERM_USERS, permUsers);
                     cloudSaver('permissions', permUsers);
+                    cloudUserSync(u);
                     renderAll();
                     showToast(`${u.name}님 ${field === 'approved' ? '전체 메뉴' : '입력 가능'} 권한이 ${u[field] ? 'ON' : 'OFF'} 되었습니다.`);
                 });
 
-                // 데이터 백업 및 복원
                 document.getElementById('backup-export-btn')?.addEventListener('click', () => {
                     if (!isAdmin()) return;
                     const backupPayload = {
@@ -1879,14 +1695,13 @@
                             }
                             renderAll();
                             showToast('백업 데이터를 복원했습니다.');
-                        } catch (err) {
+                        } catch (_err) {
                             showToast('유효한 JSON 백업 파일이 아닙니다.');
                         }
                     };
                     reader.readAsText(file, 'utf-8');
                 });
 
-                // 공통 수정 / 삭제 버튼
                 document.body.addEventListener('click', (e) => {
                     const editBtn = e.target.closest('.edit-btn');
                     if (editBtn && hasWritePermission()) {
@@ -1951,10 +1766,7 @@
                     }
                 });
 
-                document.getElementById('delete-cancel-btn')?.addEventListener('click', () => {
-                    pendingDelete = null;
-                    closeModal('delete-modal');
-                });
+                document.getElementById('delete-cancel-btn')?.addEventListener('click', () => { pendingDelete = null; closeModal('delete-modal'); });
                 document.getElementById('delete-confirm-btn')?.addEventListener('click', () => {
                     if (!pendingDelete) return;
                     const { type, id } = pendingDelete;
@@ -1971,10 +1783,9 @@
                 });
             }
 
-            // Firebase 모듈과의 안전한 브리지 노출
             window.__DEPT_APP__ = {
-                setCloudBadge,
                 setCloudSaver(fn) { cloudSaver = fn; },
+                setCloudUserSync(fn) { cloudUserSync = fn; },
                 getLocalData() {
                     return {
                         members,
@@ -2001,42 +1812,52 @@
                     else if (id === 'permissions' && Array.isArray(payload)) { permUsers = payload; safeSetJSON(KEYS.PERM_USERS, permUsers); }
                     else if (id === 'home_note' && payload && typeof payload === 'object') { homeNote = String(payload.text || ''); safeSetJSON(KEYS.HOME_NOTE, { text: homeNote }); }
                     renderAll();
+                },
+                mergeCloudUserDoc(userDoc) {
+                    if (!userDoc || !userDoc.name) return;
+                    const idx = permUsers.findIndex(u => u.id === userDoc.id || u.name === userDoc.name);
+                    if (idx === -1) {
+                        permUsers.push(userDoc);
+                    } else {
+                        const prev = permUsers[idx];
+                        if ((userDoc.updatedAt || 0) >= (prev.updatedAt || 0)) {
+                            permUsers[idx] = { ...prev, ...userDoc };
+                        }
+                    }
+                    safeSetJSON(KEYS.PERM_USERS, permUsers);
+                    renderAll();
                 }
             };
 
             function initApp() {
                 const savedUser = safeGetJSON(KEYS.AUTO_LOGIN, null);
-                if (savedUser && savedUser.name) {
-                    currentUser = savedUser;
-                }
+                if (savedUser && savedUser.name) currentUser = savedUser;
                 bindEvents();
                 switchTab((currentUser && !isAdmin() && !isApprovedUser()) ? 'visitations' : 'home');
             }
 
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', initApp);
-            } else {
-                initApp();
-            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+            else initApp();
         })();
     </script>
 
-    <!-- Firebase Firestore 실시간 동기화 (독립 모듈: 실패해도 앱/메뉴 클릭에 영향 없음) -->
+    <!-- Firebase Firestore 실시간 동기화 -->
     <script type="module">
         async function initFirebaseSync() {
             const bridge = window.__DEPT_APP__;
-            if (!bridge || typeof __firebase_config === 'undefined') {
-                bridge?.setCloudBadge('local', '로컬 저장소 사용 중');
-                return;
-            }
+            const rawCfg = typeof __firebase_config !== 'undefined'
+                ? __firebase_config
+                : (window.__FIREBASE_CONFIG__ || null);
+            if (!bridge || !rawCfg) return;
+
             try {
-                bridge.setCloudBadge('syncing', '클라우드 연결 중...');
                 const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
                 const { getAuth, signInAnonymously, signInWithCustomToken } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
                 const { getFirestore, doc, setDoc, getDoc, onSnapshot, collection } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
 
                 const appId = typeof __app_id !== 'undefined' ? __app_id : 'dept-care-default';
-                const app = initializeApp(JSON.parse(__firebase_config));
+                const cfgObj = typeof rawCfg === 'string' ? JSON.parse(rawCfg) : rawCfg;
+                const app = initializeApp(cfgObj);
                 const db = getFirestore(app);
                 const auth = getAuth(app);
 
@@ -2047,15 +1868,19 @@
                 }
 
                 const getRef = (docName) => doc(db, 'artifacts', appId, 'public', 'data', 'dept_store', docName);
+                const getUserRef = (userId) => doc(db, 'artifacts', appId, 'public', 'data', 'dept_store_users', userId);
 
                 bridge.setCloudSaver(async (docName, payload) => {
                     try {
-                        bridge.setCloudBadge('syncing', '저장 중...');
-                        await setDoc(getRef(docName), { data: payload, updatedAt: Date.now() });
-                        bridge.setCloudBadge('synced', '클라우드 저장됨');
-                    } catch (err) {
-                        bridge.setCloudBadge('local', '로컬 저장됨');
-                    }
+                        await setDoc(getRef(docName), { data: payload, updatedAt: Date.now() }, { merge: true });
+                    } catch (_err) {}
+                });
+
+                bridge.setCloudUserSync(async (userObj) => {
+                    if (!userObj || !userObj.id) return;
+                    try {
+                        await setDoc(getUserRef(userObj.id), { ...userObj, updatedAt: Date.now() }, { merge: true });
+                    } catch (_err) {}
                 });
 
                 const localMap = bridge.getLocalData();
@@ -2068,7 +1893,7 @@
                     if (hasLocal) {
                         const snap = await getDoc(getRef(docName));
                         if (!snap.exists()) {
-                            await setDoc(getRef(docName), { data: localVal, updatedAt: Date.now() });
+                            await setDoc(getRef(docName), { data: localVal, updatedAt: Date.now() }, { merge: true });
                         }
                     }
                 }
@@ -2078,13 +1903,15 @@
                         const payload = docSnap.data()?.data;
                         if (payload !== undefined) bridge.applyCloudDoc(docSnap.id, payload);
                     });
-                    bridge.setCloudBadge('synced', '클라우드 저장됨');
-                }, () => {
-                    bridge.setCloudBadge('local', '로컬 저장소 사용 중');
-                });
-            } catch (e) {
-                bridge.setCloudBadge('local', '로컬 저장소 사용 중');
-            }
+                }, () => {});
+
+                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'dept_store_users'), (snapshot) => {
+                    snapshot.forEach((docSnap) => {
+                        const data = docSnap.data();
+                        if (data && data.name) bridge.mergeCloudUserDoc({ ...data, id: data.id || docSnap.id });
+                    });
+                }, () => {});
+            } catch (_e) {}
         }
         initFirebaseSync();
     </script>
