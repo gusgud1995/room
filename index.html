@@ -52,62 +52,88 @@
     <!-- 모바일 사이드바 백드롭 -->
     <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/40 z-30 hidden pointer-events-none lg:hidden" onclick="window.closeSidebar()"></div>
 
-    <!-- 상단 헤더 ('나를 충성되이 여겨' 정가운데 배치, 실시간 연결 배지 미노출) -->
-    <header class="sticky top-0 z-20 bg-white border-b border-slate-200 px-3 sm:px-5 h-12 flex items-center justify-between relative no-print">
-        <div class="flex items-center gap-2 z-10">
-            <button id="menu-toggle-btn" type="button" onclick="window.toggleSidebar()" class="lg:hidden p-2 -ml-2 rounded-lg text-slate-600 hover:bg-slate-100 active:bg-slate-200 transition" aria-label="메뉴 열기">
+    <!-- 상단 플랜카드 배너 (3-칼럼 Grid 구조로 모바일/데스크톱 정가운데 정렬) -->
+    <header class="sticky top-0 z-20 relative overflow-hidden bg-gradient-to-r from-indigo-950 via-slate-900 to-indigo-900 border-b-2 border-amber-400/75 shadow-lg min-h-[84px] sm:min-h-[112px] px-3 sm:px-6 py-3 grid grid-cols-[2.5rem_1fr_2.5rem] sm:grid-cols-[3rem_1fr_3rem] items-center gap-2 no-print">
+        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(251,191,36,0.18),transparent_62%)]"></div>
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-200/70 to-transparent"></div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-1 h-px bg-gradient-to-r from-transparent via-amber-300/35 to-transparent"></div>
+
+        <!-- 모서리 장식 SVG -->
+        <svg class="pointer-events-none absolute top-2 left-2 w-5 h-5 sm:w-7 sm:h-7 text-amber-300/45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 10V4a2 2 0 0 1 2-2h6" stroke-linecap="round"/>
+            <path d="M6 6h2M6 6v2" stroke-linecap="round"/>
+        </svg>
+        <svg class="pointer-events-none absolute top-2 right-2 w-5 h-5 sm:w-7 sm:h-7 text-amber-300/45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M22 10V4a2 2 0 0 0-2-2h-6" stroke-linecap="round"/>
+            <path d="M18 6h-2M18 6v2" stroke-linecap="round"/>
+        </svg>
+        <svg class="pointer-events-none absolute bottom-2 left-2 w-5 h-5 sm:w-7 sm:h-7 text-amber-300/45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 14v6a2 2 0 0 0 2 2h6" stroke-linecap="round"/>
+        </svg>
+        <svg class="pointer-events-none absolute bottom-2 right-2 w-5 h-5 sm:w-7 sm:h-7 text-amber-300/45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M22 14v6a2 2 0 0 1-2 2h-6" stroke-linecap="round"/>
+        </svg>
+
+        <!-- 좌측: 모바일 햄버거 메뉴 버튼 -->
+        <div class="relative z-10 flex items-center justify-start">
+            <button id="menu-toggle-btn" type="button" onclick="window.toggleSidebar()" class="lg:hidden p-2 rounded-xl text-amber-50 bg-white/10 hover:bg-white/20 active:bg-white/25 border border-white/15 transition" aria-label="메뉴 열기">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
             </button>
         </div>
 
-        <div class="absolute left-1/2 -translate-x-1/2 flex items-center pointer-events-none">
-            <span class="text-base sm:text-xl font-extrabold tracking-wide bg-gradient-to-r from-slate-900 via-indigo-800 to-slate-900 bg-clip-text text-transparent whitespace-nowrap drop-shadow-sm">나를 충성되이 여겨</span>
+        <!-- 중앙: 타이틀 및 말씀 구절 -->
+        <div class="relative z-10 min-w-0 flex flex-col items-center justify-center text-center select-none">
+            <h1 class="text-xl sm:text-4xl font-extrabold tracking-[0.08em] sm:tracking-[0.2em] text-amber-50 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] leading-tight break-keep">
+                나를 충성되이 여겨
+            </h1>
+            <div class="mt-1.5 sm:mt-2 flex items-center justify-center gap-2 sm:gap-3">
+                <span class="h-px w-5 sm:w-12 bg-gradient-to-r from-transparent to-amber-300/80"></span>
+                <span class="text-[10px] sm:text-xs font-semibold tracking-[0.2em] text-amber-200/95 whitespace-nowrap">디모데전서 1:12</span>
+                <span class="h-px w-5 sm:w-12 bg-gradient-to-l from-transparent to-amber-300/80"></span>
+            </div>
         </div>
 
-        <div class="flex items-center gap-1.5 z-10">
-            <span id="user-badge" class="hidden text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap max-w-[120px] sm:max-w-none truncate"></span>
-            <button id="login-open-btn" type="button" onclick="window.openLoginModal()" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition whitespace-nowrap">로그인</button>
-            <button id="logout-btn" type="button" onclick="window.handleLogout()" class="hidden text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">로그아웃</button>
-        </div>
+        <!-- 우측: 좌측 버튼과 동일한 너비의 균형용 스페이서 -->
+        <div class="relative z-10 flex items-center justify-end" aria-hidden="true"></div>
     </header>
 
     <div class="flex flex-1 min-h-0">
-        <!-- 좌측 클래식 사이드바 -->
+        <!-- 좌측 사이드바 -->
         <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-56 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 no-print">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between lg:hidden">
                 <span class="font-bold text-sm text-slate-900">나를 충성되이 여겨 메뉴</span>
                 <button id="sidebar-close-btn" type="button" onclick="window.closeSidebar()" class="text-slate-400 hover:text-slate-700 text-xl leading-none px-1">×</button>
             </div>
             <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
-                <button type="button" data-tab="home" onclick="window.navigateTo('home')" class="nav-btn menu-restricted w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
+                <button type="button" data-tab="home" onclick="window.navigateTo('home')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
                     <span>🏠</span><span>홈</span>
                 </button>
-                <button type="button" data-tab="members" onclick="window.navigateTo('members')" class="nav-btn menu-restricted w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
+                <button type="button" data-tab="members" onclick="window.navigateTo('members')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
                     <span>👥</span><span>명단</span>
                 </button>
-                <button type="button" data-tab="attendance" onclick="window.navigateTo('attendance')" class="nav-btn menu-restricted w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
+                <button type="button" data-tab="attendance" onclick="window.navigateTo('attendance')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
                     <span>✅</span><span>출석 및 특이사항</span>
                 </button>
-                <button type="button" data-tab="calendar" onclick="window.navigateTo('calendar')" class="nav-btn menu-restricted w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
+                <button type="button" data-tab="calendar" onclick="window.navigateTo('calendar')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
                     <span>📅</span><span>일정</span>
                 </button>
                 <button type="button" data-tab="visitations" onclick="window.navigateTo('visitations')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
                     <span>💬</span><span>심방내용</span>
                 </button>
-                <button type="button" data-tab="fellowship" onclick="window.navigateTo('fellowship')" class="nav-btn menu-restricted w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
+                <button type="button" data-tab="fellowship" onclick="window.navigateTo('fellowship')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
                     <span>📖</span><span>교제록</span>
                 </button>
-                <button type="button" data-tab="accounting" onclick="window.navigateTo('accounting')" class="nav-btn menu-restricted w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
+                <button type="button" data-tab="accounting" onclick="window.navigateTo('accounting')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
                     <span>💰</span><span>회계</span>
                 </button>
-                <button type="button" data-tab="permissions" onclick="window.navigateTo('permissions')" class="nav-btn admin-only hidden w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
-                    <span>🔐</span><span>권한 관리</span>
+                <button type="button" data-tab="backup" onclick="window.navigateTo('backup')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
+                    <span>💾</span><span>데이터 관리</span>
                 </button>
             </nav>
             <div class="p-3 border-t border-slate-100">
-                <p class="text-[10px] text-slate-400">업데이트나 기기 변경 시에도 데이터가 안전하게 보존됩니다.</p>
+                <p class="text-[10px] text-slate-400">모든 기록은 이 기기(브라우저)에 자동 저장됩니다.</p>
             </div>
         </aside>
 
@@ -116,15 +142,13 @@
 
             <!-- 1. 홈 탭 -->
             <section id="tab-home" class="tab-panel space-y-4">
-                <!-- 홈 전용 상단 글귀 칸 (권한 유무 무관 표시, 수정·저장은 관리자 전용) -->
                 <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-2 text-center">
-                    <textarea id="home-note-input" rows="2" placeholder="입력해 주세요." class="w-full px-3 py-2 text-xs sm:text-sm font-medium text-center text-slate-800 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-slate-900 resize-none disabled:bg-slate-50 disabled:text-slate-700 disabled:cursor-default"></textarea>
+                    <textarea id="home-note-input" rows="2" placeholder="입력해 주세요." class="w-full px-3 py-2 text-xs sm:text-sm font-medium text-center text-slate-800 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 resize-none"></textarea>
                     <div class="flex justify-center">
-                        <button id="home-note-save-btn" type="button" class="admin-only hidden text-[11px] font-semibold px-3 py-1 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition">저장</button>
+                        <button id="home-note-save-btn" type="button" class="text-[11px] font-semibold px-3.5 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition">저장</button>
                     </div>
                 </div>
 
-                <!-- 요약 지표 -->
                 <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
                     <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
                         <p class="text-[11px] font-medium text-slate-500">멤버 수</p>
@@ -136,7 +160,6 @@
                     </div>
                 </div>
 
-                <!-- 예정된 일정 & 최근 교제록 -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
                         <div class="flex items-center justify-between">
@@ -160,7 +183,7 @@
             <section id="tab-members" class="tab-panel hidden space-y-3">
                 <div class="flex items-center justify-between">
                     <h2 class="text-sm font-bold text-slate-900">명단</h2>
-                    <button id="toggle-member-form-btn" type="button" class="write-only hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800">+ 인원 등록</button>
+                    <button id="toggle-member-form-btn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800">+ 인원 등록</button>
                 </div>
 
                 <form id="member-form" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
@@ -234,7 +257,7 @@
                         <table id="attendance-table" class="w-full border-collapse text-[11px]"></table>
                     </div>
                 </div>
-                <p class="text-[10px] text-slate-400 no-print">※ 입력 권한이 있을 때 요일 헤더의 교제 유형, 각 출석 칸, 특이사항을 눌러 바로 입력·수정할 수 있습니다.</p>
+                <p class="text-[10px] text-slate-400 no-print">※ 요일 헤더의 교제 유형, 각 출석 칸, 특이사항을 눌러 바로 입력·수정할 수 있습니다.</p>
             </section>
 
             <!-- 4. 일정 탭 -->
@@ -271,17 +294,17 @@
                     <ul id="selected-date-events" class="space-y-1.5"></ul>
                 </div>
 
-                <button id="cal-add-fab" type="button" class="write-only hidden fixed bottom-5 right-5 z-20 w-12 h-12 rounded-full bg-slate-900 text-white text-2xl font-bold shadow-lg hover:bg-slate-800 flex items-center justify-center">+</button>
+                <button id="cal-add-fab" type="button" class="fixed bottom-5 right-5 z-20 w-12 h-12 rounded-full bg-slate-900 text-white text-2xl font-bold shadow-lg hover:bg-slate-800 flex items-center justify-center">+</button>
             </section>
 
-            <!-- 5. 심방내용 탭 -->
+            <!-- 5. 심방내용 탭 (사진 업로드, 자동 압축, 썸네일, 라이트박스) -->
             <section id="tab-visitations" class="tab-panel hidden space-y-3">
                 <div class="flex items-center justify-between">
                     <h2 class="text-sm font-bold text-slate-900">심방내용</h2>
-                    <button id="toggle-visitation-form-btn" type="button" class="write-only hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800">+ 기록 작성</button>
+                    <button id="toggle-visitation-form-btn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800">+ 기록 작성</button>
                 </div>
 
-                <form id="visitation-form" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
+                <form id="visitation-form" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
                     <div class="grid grid-cols-2 gap-2.5">
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-600 mb-1">날짜</label>
@@ -296,20 +319,34 @@
                         <label class="block text-[11px] font-semibold text-slate-600 mb-1">내용 *</label>
                         <textarea id="v-content" rows="3" required class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:border-slate-900"></textarea>
                     </div>
-                    <div class="flex justify-end gap-2">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <label class="block text-[11px] font-semibold text-slate-600">사진 첨부 (자동 압축 저장)</label>
+                            <label for="v-photos-input" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-semibold cursor-pointer hover:bg-indigo-100 transition">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+                                </svg>
+                                <span>사진 선택</span>
+                            </label>
+                            <input id="v-photos-input" type="file" accept="image/*" multiple class="hidden">
+                        </div>
+                        <div id="v-photos-preview" class="grid grid-cols-3 sm:grid-cols-4 gap-2 hidden"></div>
+                        <p id="v-photo-status" class="text-[10px] text-slate-400">여러 장의 사진을 선택할 수 있습니다. 가로 최대 900px로 자동 압축되어 저장됩니다.</p>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-1">
                         <button id="cancel-visitation-form-btn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600">취소</button>
                         <button type="submit" class="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">저장</button>
                     </div>
                 </form>
 
-                <div id="visitation-list" class="space-y-2"></div>
+                <div id="visitation-list" class="space-y-2.5"></div>
             </section>
 
             <!-- 6. 교제록 탭 -->
             <section id="tab-fellowship" class="tab-panel hidden space-y-3">
                 <div class="flex items-center justify-between">
                     <h2 class="text-sm font-bold text-slate-900">교제록</h2>
-                    <button id="toggle-fellowship-form-btn" type="button" class="write-only hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800">글쓰기</button>
+                    <button id="toggle-fellowship-form-btn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800">글쓰기</button>
                 </div>
 
                 <form id="fellowship-form" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
@@ -340,7 +377,7 @@
             <section id="tab-accounting" class="tab-panel hidden space-y-3">
                 <div class="flex items-center justify-between">
                     <h2 class="text-sm font-bold text-slate-900">회계 장부</h2>
-                    <button id="toggle-acc-form-btn" type="button" class="write-only hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800">+ 내역 등록</button>
+                    <button id="toggle-acc-form-btn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800">+ 내역 등록</button>
                 </div>
 
                 <div class="grid grid-cols-3 gap-2">
@@ -394,7 +431,7 @@
                                 <th class="px-2 py-1.5 whitespace-nowrap">구분</th>
                                 <th class="px-2 py-1.5 whitespace-nowrap">항목</th>
                                 <th class="px-2 py-1.5 whitespace-nowrap text-right">금액</th>
-                                <th class="px-2 py-1.5 whitespace-nowrap text-center write-only-col hidden">관리</th>
+                                <th class="px-2 py-1.5 whitespace-nowrap text-center">관리</th>
                             </tr>
                         </thead>
                         <tbody id="accounting-tbody" class="divide-y divide-slate-100"></tbody>
@@ -402,25 +439,17 @@
                 </div>
             </section>
 
-            <!-- 8. 권한 관리 탭 (관리자 전용) -->
-            <section id="tab-permissions" class="tab-panel hidden space-y-3">
-                <h2 class="text-sm font-bold text-slate-900">권한 관리 (이현형 관리자 전용)</h2>
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-                    <p class="text-[11px] text-slate-500 mb-3">링크로 접속해 이름과 PIN으로 로그인한 사용자는 기본적으로 <b>미승인(심방내용만 조회)</b> 상태가 됩니다. 아래 토글 스위치로 <b>전체 메뉴 승인</b> 및 <b>입력 가능(쓰기)</b> 권한을 실시간 제어하세요.</p>
-                    <form id="perm-user-form" class="flex flex-wrap gap-2 mb-4">
-                        <input id="pu-name" type="text" required placeholder="이름" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 w-28">
-                        <input id="pu-pin" type="password" required maxlength="8" placeholder="PIN" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 w-24">
-                        <button type="submit" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">계정 추가</button>
-                    </form>
-                    <div id="perm-users-list" class="space-y-2"></div>
+            <!-- 8. 데이터 관리 탭 (JSON 백업 및 복원) -->
+            <section id="tab-backup" class="tab-panel hidden space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-slate-900">데이터 관리</h2>
                 </div>
 
-                <!-- 데이터 백업 및 복원 카드 -->
                 <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
                     <div>
-                        <h3 class="text-xs font-bold text-slate-900">데이터 백업 및 복원</h3>
+                        <h3 class="text-xs font-bold text-slate-900">JSON 백업 및 복원</h3>
                         <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                            모든 데이터는 실시간으로 클라우드 및 로컬 저장소에 이중 저장되며, 필요 시 JSON 백업 파일로 따로 보관하거나 복원할 수 있습니다.
+                            휴대폰을 바꾸거나 브라우저를 초기화하기 전에 전체 데이터(홈 글귀, 명단, 출석부, 일정, 심방기록·사진, 교제록, 회계)를 JSON 파일로 내려받고, 새 기기에서 불러와 복원할 수 있습니다.
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-2">
@@ -433,36 +462,10 @@
         </main>
     </div>
 
-    <!-- 하단 토스트 알림 -->
+    <!-- 토스트 알림 -->
     <div id="toast-msg" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg pointer-events-none"></div>
 
-    <!-- 모달 1: 로그인 모달 -->
-    <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
-        <div class="bg-white rounded-2xl w-full max-w-xs p-5 shadow-xl space-y-3">
-            <div class="flex items-center justify-between">
-                <h3 class="text-sm font-bold text-slate-900">로그인</h3>
-                <button id="login-close-btn" type="button" class="text-slate-400 hover:text-slate-700 text-lg leading-none">×</button>
-            </div>
-            <form id="login-form" class="space-y-2.5">
-                <div>
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">이름</label>
-                    <input id="login-name" type="text" required placeholder="이름 입력" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:border-slate-900">
-                </div>
-                <div>
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">PIN 번호</label>
-                    <input id="login-pin" type="password" required placeholder="PIN 입력" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:border-slate-900">
-                </div>
-                <label class="flex items-center gap-2 text-[11px] text-slate-600 cursor-pointer pt-0.5">
-                    <input id="login-auto-chk" type="checkbox" checked class="rounded border-slate-300">
-                    <span>이 기기에서 자동 로그인 유지</span>
-                </label>
-                <p id="login-error-msg" class="hidden text-[11px] text-rose-600 font-medium"></p>
-                <button type="submit" class="w-full py-2 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">로그인</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- 모달 2: 일정 추가/수정 모달 -->
+    <!-- 모달 1: 일정 추가/수정 -->
     <div id="event-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
         <div class="bg-white rounded-2xl w-full max-w-xs p-5 shadow-xl space-y-3">
             <div class="flex items-center justify-between">
@@ -486,7 +489,7 @@
         </div>
     </div>
 
-    <!-- 모달 3: 출석 셀 빠른 입력 모달 -->
+    <!-- 모달 2: 출석 셀 빠른 입력 -->
     <div id="att-cell-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
         <div class="bg-white rounded-2xl w-full max-w-xs p-4 shadow-xl space-y-3">
             <div class="flex items-center justify-between">
@@ -514,7 +517,7 @@
         </div>
     </div>
 
-    <!-- 모달 4: 공통 삭제 확인 모달 -->
+    <!-- 모달 3: 삭제 확인 -->
     <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
         <div class="bg-white rounded-2xl w-full max-w-xs p-5 shadow-xl space-y-3 text-center">
             <h3 class="text-sm font-bold text-slate-900">삭제 확인</h3>
@@ -526,14 +529,19 @@
         </div>
     </div>
 
-    <!-- 핵심 앱 스크립트 -->
+    <!-- 모달 4: 심방 사진 라이트박스 (이전/다음 지원) -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 p-3 sm:p-6">
+        <button id="lightbox-close-btn" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white text-xl font-bold flex items-center justify-center transition" aria-label="닫기">×</button>
+        <button id="lightbox-prev-btn" type="button" class="hidden absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold flex items-center justify-center transition" aria-label="이전 사진">◀</button>
+        <img id="lightbox-img" src="" alt="심방 사진 확대 보기" class="max-w-full max-h-[85vh] rounded-xl object-contain shadow-2xl">
+        <button id="lightbox-next-btn" type="button" class="hidden absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold flex items-center justify-center transition" aria-label="다음 사진">▶</button>
+    </div>
+
     <script>
         (function () {
             'use strict';
 
             const KEYS = {
-                AUTO_LOGIN: 'dept_auto_login_user',
-                PERM_USERS: 'dept_permissions',
                 EVENTS: 'dept_events',
                 MEMBERS: 'dept_members',
                 VISITATIONS: 'dept_visitations',
@@ -542,9 +550,6 @@
                 ATTENDANCE: 'dept_attendance',
                 HOME_NOTE: 'dept_home_note'
             };
-
-            const ADMIN_NAME = '이현형';
-            const ADMIN_PIN = '0316';
 
             function safeGetJSON(key, fallback) {
                 try {
@@ -557,16 +562,12 @@
             function safeSetJSON(key, value) {
                 try {
                     localStorage.setItem(key, JSON.stringify(value));
-                } catch (_e) {}
+                    return true;
+                } catch (_e) {
+                    showToast('저장 공간이 부족합니다. 오래된 사진이나 항목을 정리해 주세요.');
+                    return false;
+                }
             }
-            function safeRemove(key) {
-                try {
-                    localStorage.removeItem(key);
-                } catch (_e) {}
-            }
-
-            let cloudSaver = function () {};
-            let cloudUserSync = function () {};
 
             let toastTimer = null;
             function showToast(msg) {
@@ -585,9 +586,6 @@
                     .replace(/>/g, '&gt;')
                     .replace(/"/g, '&quot;');
             }
-            function makeUserDocId(name, pin) {
-                return encodeURIComponent(`${String(name || '').trim()}_${String(pin || '').trim()}`);
-            }
             function getTodayStr() {
                 const d = new Date();
                 return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -605,10 +603,38 @@
                 const cur = new Date().getFullYear();
                 return [cur - 2, cur - 1, cur, cur + 1, cur + 2];
             }
-            function maskPin(pin) {
-                const s = String(pin || '');
-                if (s.length <= 1) return '*';
-                return '*'.repeat(Math.max(2, s.length - 1)) + s.slice(-1);
+
+            function compressImageFile(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onerror = () => reject(new Error('파일을 읽을 수 없습니다.'));
+                    reader.onload = (ev) => {
+                        const img = new Image();
+                        img.onerror = () => reject(new Error('이미지 변환에 실패했습니다.'));
+                        img.onload = () => {
+                            const MAX_W = 900;
+                            let width = img.width;
+                            let height = img.height;
+                            if (width > MAX_W) {
+                                height = Math.round((height * MAX_W) / width);
+                                width = MAX_W;
+                            }
+                            const canvas = document.createElement('canvas');
+                            canvas.width = width;
+                            canvas.height = height;
+                            const ctx = canvas.getContext('2d');
+                            if (!ctx) return reject(new Error('캔버스를 초기화할 수 없습니다.'));
+                            ctx.drawImage(img, 0, 0, width, height);
+                            try {
+                                resolve(canvas.toDataURL('image/jpeg', 0.72));
+                            } catch (err) {
+                                reject(err);
+                            }
+                        };
+                        img.src = String(ev.target.result || '');
+                    };
+                    reader.readAsDataURL(file);
+                });
             }
 
             const DOW_STYLES = {
@@ -631,7 +657,6 @@
                 return result;
             }
 
-            // 출석부 직분 정규화 및 정렬 (남: 부서장 -> 총무 -> 부서원, 여: 자매차장 -> 서기 -> 부서원, 이름순)
             function normalizeRoleForGender(role, gender) {
                 const raw = String(role || '').trim();
                 if (gender === '여') {
@@ -669,7 +694,6 @@
             }
 
             const nowDate = new Date();
-            let currentUser = null;
             let activeTab = 'home';
             let calYear = nowDate.getFullYear();
             let calMonth = nowDate.getMonth();
@@ -681,8 +705,10 @@
             const editingIds = { event: null, member: null, visitation: null, fellowship: null, accounting: null };
             let pendingDelete = null;
             let pendingAttCell = null;
+            let pendingVisitationPhotos = [];
+            let lightboxPhotos = [];
+            let lightboxIndex = 0;
 
-            let permUsers = safeGetJSON(KEYS.PERM_USERS, []);
             let events = safeGetJSON(KEYS.EVENTS, []);
             let members = safeGetJSON(KEYS.MEMBERS, []);
             let visitations = safeGetJSON(KEYS.VISITATIONS, []);
@@ -710,25 +736,7 @@
             let attNotes = (storedAtt && typeof storedAtt.notes === 'object' && storedAtt.notes) ? storedAtt.notes : {};
 
             function saveAttendanceStore() {
-                const payload = { records: attData, headers: attHeaders, notes: attNotes };
-                safeSetJSON(KEYS.ATTENDANCE, payload);
-                cloudSaver('attendance', payload);
-            }
-
-            function isAdmin() {
-                return Boolean(currentUser && currentUser.isAdmin);
-            }
-            function isApprovedUser() {
-                if (!currentUser) return false;
-                if (currentUser.isAdmin) return true;
-                const u = permUsers.find(x => x.name === currentUser.name);
-                return Boolean(u && u.approved);
-            }
-            function hasWritePermission() {
-                if (!currentUser) return false;
-                if (currentUser.isAdmin) return true;
-                const u = permUsers.find(x => x.name === currentUser.name);
-                return Boolean(u && u.approved && u.canWrite);
+                safeSetJSON(KEYS.ATTENDANCE, { records: attData, headers: attHeaders, notes: attNotes });
             }
 
             function openModal(id) {
@@ -763,56 +771,7 @@
                 else closeSidebar();
             }
 
-            function updateAuthUI() {
-                const badge = document.getElementById('user-badge');
-                const loginBtn = document.getElementById('login-open-btn');
-                const logoutBtn = document.getElementById('logout-btn');
-                const admin = isAdmin();
-                const approved = isApprovedUser();
-                const canWrite = hasWritePermission();
-
-                if (currentUser) {
-                    let roleLabel = '미승인';
-                    if (admin) roleLabel = '관리자';
-                    else if (approved && canWrite) roleLabel = '입력 가능';
-                    else if (approved) roleLabel = '승인됨';
-                    if (badge) {
-                        badge.textContent = `${currentUser.name} (${roleLabel})`;
-                        badge.classList.remove('hidden');
-                    }
-                    if (loginBtn) loginBtn.classList.add('hidden');
-                    if (logoutBtn) logoutBtn.classList.remove('hidden');
-                } else {
-                    if (badge) badge.classList.add('hidden');
-                    if (loginBtn) loginBtn.classList.remove('hidden');
-                    if (logoutBtn) logoutBtn.classList.add('hidden');
-                }
-
-                document.querySelectorAll('.admin-only').forEach(el => {
-                    el.classList.toggle('hidden', !admin);
-                    if (el.classList.contains('nav-btn')) el.style.display = admin ? '' : 'none';
-                });
-
-                const canSeeAllMenus = admin || approved;
-                document.querySelectorAll('.menu-restricted').forEach(el => {
-                    el.classList.toggle('hidden', !canSeeAllMenus);
-                    if (el.classList.contains('nav-btn')) el.style.display = canSeeAllMenus ? '' : 'none';
-                });
-
-                document.querySelectorAll('.write-only').forEach(el => el.classList.toggle('hidden', !canWrite));
-                document.querySelectorAll('.write-only-col').forEach(el => el.classList.toggle('hidden', !canWrite));
-            }
-
             function switchTab(tab) {
-                const admin = isAdmin();
-                const approved = isApprovedUser();
-
-                if (tab === 'permissions' && !admin) {
-                    tab = approved ? 'home' : 'visitations';
-                } else if (!admin && !approved && tab !== 'visitations') {
-                    tab = 'visitations';
-                }
-
                 activeTab = tab;
                 document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
                 const target = document.getElementById(`tab-${tab}`);
@@ -836,23 +795,28 @@
             window.openSidebar = openSidebar;
             window.closeSidebar = closeSidebar;
             window.toggleSidebar = toggleSidebar;
-            window.openLoginModal = function () {
-                const errEl = document.getElementById('login-error-msg');
-                if (errEl) errEl.classList.add('hidden');
-                openModal('login-modal');
-            };
-            window.handleLogout = function () {
-                currentUser = null;
-                safeRemove(KEYS.AUTO_LOGIN);
-                switchTab('visitations');
-                showToast('로그아웃되었습니다.');
-            };
+
+            function renderVisitationPhotoPreview() {
+                const wrap = document.getElementById('v-photos-preview');
+                if (!wrap) return;
+                if (!pendingVisitationPhotos.length) {
+                    wrap.innerHTML = '';
+                    wrap.classList.add('hidden');
+                    return;
+                }
+                wrap.classList.remove('hidden');
+                wrap.innerHTML = pendingVisitationPhotos.map((src, idx) => `
+                    <div class="relative aspect-square rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+                        <img src="${src}" alt="첨부 사진 ${idx + 1}" class="w-full h-full object-cover">
+                        <button type="button" data-remove-vphoto="${idx}" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-slate-900/75 text-white text-xs font-bold flex items-center justify-center hover:bg-rose-600 transition" aria-label="사진 삭제">×</button>
+                    </div>
+                `).join('');
+            }
 
             function renderHome() {
                 const noteInput = document.getElementById('home-note-input');
-                if (noteInput) {
-                    if (document.activeElement !== noteInput) noteInput.value = homeNote;
-                    noteInput.disabled = !isAdmin();
+                if (noteInput && document.activeElement !== noteInput) {
+                    noteInput.value = homeNote;
                 }
 
                 const statMembers = document.getElementById('stat-members');
@@ -966,19 +930,16 @@
                 if (!listEl) return;
 
                 const selEvents = events.filter(e => e.date === selectedDate);
-                const canWrite = hasWritePermission();
                 if (selEvents.length === 0) {
                     listEl.innerHTML = `<li class="text-[11px] text-slate-400 py-3 text-center">등록된 일정이 없습니다.</li>`;
                 } else {
                     listEl.innerHTML = selEvents.map(ev => `
                         <li class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-100">
                             <span class="text-xs font-medium text-slate-800 truncate">${escapeHTML(ev.title)}</span>
-                            ${canWrite ? `
-                                <div class="flex items-center gap-1 shrink-0">
-                                    <button type="button" data-edit-type="event" data-edit-id="${ev.id}" class="edit-btn text-[10px] font-semibold text-blue-600 px-1.5 py-0.5 rounded bg-blue-50">수정</button>
-                                    <button type="button" data-del-type="event" data-del-id="${ev.id}" data-del-label="${escapeHTML(ev.title)}" class="del-btn text-[10px] font-semibold text-rose-600 px-1.5 py-0.5 rounded bg-rose-50">삭제</button>
-                                </div>
-                            ` : ''}
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" data-edit-type="event" data-edit-id="${ev.id}" class="edit-btn text-[10px] font-semibold text-blue-600 px-1.5 py-0.5 rounded bg-blue-50">수정</button>
+                                <button type="button" data-del-type="event" data-del-id="${ev.id}" data-del-label="${escapeHTML(ev.title)}" class="del-btn text-[10px] font-semibold text-rose-600 px-1.5 py-0.5 rounded bg-rose-50">삭제</button>
+                            </div>
                         </li>
                     `).join('');
                 }
@@ -987,7 +948,6 @@
             function renderMembers() {
                 const listEl = document.getElementById('members-list');
                 if (!listEl) return;
-                const canWrite = hasWritePermission();
                 if (members.length === 0) {
                     listEl.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-400">등록된 인원이 없습니다.</div>`;
                     return;
@@ -1005,12 +965,10 @@
                                 </div>
                                 <p class="text-[10px] text-slate-500">구원생일: ${escapeHTML(m.salvation || '-')}</p>
                             </div>
-                            ${canWrite ? `
-                                <div class="flex items-center gap-1 shrink-0">
-                                    <button type="button" data-edit-type="member" data-edit-id="${m.id}" class="edit-btn text-[10px] font-semibold text-blue-600 px-2 py-1 rounded-lg bg-blue-50">수정</button>
-                                    <button type="button" data-del-type="member" data-del-id="${m.id}" data-del-label="${escapeHTML(m.name)}" class="del-btn text-[10px] font-semibold text-rose-600 px-2 py-1 rounded-lg bg-rose-50">삭제</button>
-                                </div>
-                            ` : ''}
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" data-edit-type="member" data-edit-id="${m.id}" class="edit-btn text-[10px] font-semibold text-blue-600 px-2 py-1 rounded-lg bg-blue-50">수정</button>
+                                <button type="button" data-del-type="member" data-del-id="${m.id}" data-del-label="${escapeHTML(m.name)}" class="del-btn text-[10px] font-semibold text-rose-600 px-2 py-1 rounded-lg bg-rose-50">삭제</button>
+                            </div>
                         </div>
                     `;
                 }).join('');
@@ -1037,7 +995,6 @@
                 if (titleEl) titleEl.textContent = `${attYear}년 ${attMonth}월 출석부 및 특이사항`;
 
                 const targetDays = getSelectedDaysInMonth(attYear, attMonth, attSelectedDows);
-                const canWrite = hasWritePermission();
                 const monthKey = `${attYear}-${String(attMonth).padStart(2, '0')}`;
 
                 const thead = `
@@ -1048,10 +1005,7 @@
                             const st = DOW_STYLES[s.dow] || { headerBg: 'bg-slate-100 text-slate-800', cellBg: '' };
                             return `<th class="${st.headerBg} border-r border-slate-300 px-1.5 py-2 whitespace-nowrap min-w-[68px] font-bold">
                                 <div>${s.label} (${s.dowName})</div>
-                                ${canWrite
-                                    ? `<input type="text" data-att-header="${s.key}" value="${escapeHTML(hText)}" placeholder="교제유형" class="att-header-input mt-0.5 w-full text-center text-[10px] font-normal text-slate-700 bg-white/85 border border-slate-200 rounded px-1 py-0.5">`
-                                    : (hText ? `<div class="text-[10px] font-normal opacity-80">(${escapeHTML(hText)})</div>` : '')
-                                }
+                                <input type="text" data-att-header="${s.key}" value="${escapeHTML(hText)}" placeholder="교제유형" class="att-header-input mt-0.5 w-full text-center text-[10px] font-normal text-slate-700 bg-white/85 border border-slate-200 rounded px-1 py-0.5">
                             </th>`;
                         }).join('')}
                         <th class="bg-slate-100 px-2 py-2 whitespace-nowrap min-w-[140px] font-bold">특이사항</th>
@@ -1079,7 +1033,7 @@
                             const val = attData[cellKey] || '';
                             const st = DOW_STYLES[s.dow] || { cellBg: '' };
                             if (val === '○') counts[idx]++;
-                            return `<td data-att-member="${m.id}" data-att-name="${escapeHTML(m.name)}" data-att-date="${s.key}" data-att-label="${s.label}(${s.dowName})" class="att-cell ${st.cellBg} border-r border-slate-300 px-1 py-1.5 text-center whitespace-nowrap ${canWrite ? 'cursor-pointer' : ''}">${escapeHTML(val)}</td>`;
+                            return `<td data-att-member="${m.id}" data-att-name="${escapeHTML(m.name)}" data-att-date="${s.key}" data-att-label="${s.label}(${s.dowName})" class="att-cell ${st.cellBg} border-r border-slate-300 px-1 py-1.5 text-center whitespace-nowrap cursor-pointer">${escapeHTML(val)}</td>`;
                         }).join('');
 
                         return `
@@ -1087,10 +1041,7 @@
                                 <td class="sticky-col ${nameBg} border-r border-slate-300 px-2 py-1.5 text-center font-bold whitespace-nowrap">${escapeHTML(m.name)}${roleBadge}</td>
                                 ${cells}
                                 <td class="px-1.5 py-1">
-                                    ${canWrite
-                                        ? `<input type="text" data-note-key="${noteKey}" value="${escapeHTML(noteVal)}" placeholder="메모" class="att-note-input w-full text-[11px] bg-transparent border-b border-transparent focus:border-slate-400 focus:outline-none px-1 py-0.5">`
-                                        : `<span class="text-[11px] text-slate-700">${escapeHTML(noteVal)}</span>`
-                                    }
+                                    <input type="text" data-note-key="${noteKey}" value="${escapeHTML(noteVal)}" placeholder="메모" class="att-note-input w-full text-[11px] bg-transparent border-b border-transparent focus:border-slate-400 focus:outline-none px-1 py-0.5">
                                 </td>
                             </tr>
                         `;
@@ -1111,34 +1062,44 @@
             function renderVisitations() {
                 const listEl = document.getElementById('visitation-list');
                 if (!listEl) return;
-                const canWrite = hasWritePermission();
                 if (visitations.length === 0) {
                     listEl.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-400">등록된 심방기록이 없습니다.</div>`;
                     return;
                 }
-                listEl.innerHTML = visitations.map(v => `
-                    <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm space-y-1">
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <span class="text-xs font-bold text-slate-900 truncate">${escapeHTML(v.target)}</span>
-                                <span class="text-[10px] text-slate-400 whitespace-nowrap">${escapeHTML(v.date)}</span>
-                            </div>
-                            ${canWrite ? `
+                listEl.innerHTML = visitations.map(v => {
+                    const photos = Array.isArray(v.photos) ? v.photos : [];
+                    const photoGrid = photos.length > 0
+                        ? `<div class="grid grid-cols-3 sm:grid-cols-4 gap-2 pt-1.5">
+                            ${photos.map((src, i) => `
+                                <button type="button" data-v-id="${v.id}" data-photo-idx="${i}" class="lightbox-open-btn block aspect-square rounded-xl overflow-hidden border border-slate-200 bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                                    <img src="${src}" alt="${escapeHTML(v.target)} 심방 사진 ${i + 1}" class="w-full h-full object-cover hover:scale-105 transition duration-200">
+                                </button>
+                            `).join('')}
+                        </div>`
+                        : '';
+
+                    return `
+                        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="text-xs font-bold text-slate-900 truncate">${escapeHTML(v.target)}</span>
+                                    <span class="text-[10px] text-slate-400 whitespace-nowrap">${escapeHTML(v.date)}</span>
+                                </div>
                                 <div class="flex items-center gap-1 shrink-0">
                                     <button type="button" data-edit-type="visitation" data-edit-id="${v.id}" class="edit-btn text-[10px] font-semibold text-blue-600 px-2 py-0.5 rounded bg-blue-50">수정</button>
                                     <button type="button" data-del-type="visitation" data-del-id="${v.id}" data-del-label="${escapeHTML(v.target)}" class="del-btn text-[10px] font-semibold text-rose-600 px-2 py-0.5 rounded bg-rose-50">삭제</button>
                                 </div>
-                            ` : ''}
+                            </div>
+                            <p class="text-[11px] text-slate-600 whitespace-pre-wrap leading-relaxed">${escapeHTML(v.content)}</p>
+                            ${photoGrid}
                         </div>
-                        <p class="text-[11px] text-slate-600 whitespace-pre-wrap leading-relaxed">${escapeHTML(v.content)}</p>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
             }
 
             function renderFellowship() {
                 const listEl = document.getElementById('fellowship-list');
                 if (!listEl) return;
-                const canWrite = hasWritePermission();
                 if (fellowship.length === 0) {
                     listEl.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-400">등록된 교제록이 없습니다.</div>`;
                     return;
@@ -1152,12 +1113,10 @@
                                     <span class="text-xs font-bold text-slate-900 truncate">${escapeHTML(f.title)}</span>
                                     <span class="text-[10px] text-slate-400 shrink-0">${escapeHTML(f.date)} ${isOpen ? '▲' : '▼'}</span>
                                 </button>
-                                ${canWrite ? `
-                                    <div class="flex items-center gap-1 shrink-0">
-                                        <button type="button" data-edit-type="fellowship" data-edit-id="${f.id}" class="edit-btn text-[10px] font-semibold text-blue-600 px-2 py-0.5 rounded bg-blue-50">수정</button>
-                                        <button type="button" data-del-type="fellowship" data-del-id="${f.id}" data-del-label="${escapeHTML(f.title)}" class="del-btn text-[10px] font-semibold text-rose-600 px-2 py-0.5 rounded bg-rose-50">삭제</button>
-                                    </div>
-                                ` : ''}
+                                <div class="flex items-center gap-1 shrink-0">
+                                    <button type="button" data-edit-type="fellowship" data-edit-id="${f.id}" class="edit-btn text-[10px] font-semibold text-blue-600 px-2 py-0.5 rounded bg-blue-50">수정</button>
+                                    <button type="button" data-del-type="fellowship" data-del-id="${f.id}" data-del-label="${escapeHTML(f.title)}" class="del-btn text-[10px] font-semibold text-rose-600 px-2 py-0.5 rounded bg-rose-50">삭제</button>
+                                </div>
                             </div>
                             ${isOpen ? `<div class="px-3 pb-3 pt-1.5 border-t border-slate-100 text-[11px] text-slate-600 whitespace-pre-wrap leading-relaxed">${escapeHTML(f.content)}</div>` : ''}
                         </div>
@@ -1168,7 +1127,6 @@
             function renderAccounting() {
                 const tbody = document.getElementById('accounting-tbody');
                 if (!tbody) return;
-                const canWrite = hasWritePermission();
                 const inc = accounting.filter(a => a.type === '수입').reduce((s, a) => s + Number(a.amount || 0), 0);
                 const exp = accounting.filter(a => a.type === '지출').reduce((s, a) => s + Number(a.amount || 0), 0);
 
@@ -1180,7 +1138,7 @@
                 if (balEl) balEl.textContent = formatKRW(inc - exp);
 
                 if (accounting.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="${canWrite ? 5 : 4}" class="py-6 text-center text-slate-400">등록된 회계 내역이 없습니다.</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">등록된 회계 내역이 없습니다.</td></tr>`;
                     return;
                 }
                 tbody.innerHTML = accounting.map(a => `
@@ -1191,67 +1149,17 @@
                         </td>
                         <td class="px-2 py-1.5 whitespace-nowrap text-slate-800 font-medium">${escapeHTML(a.item)}</td>
                         <td class="px-2 py-1.5 whitespace-nowrap text-right font-bold ${a.type === '수입' ? 'text-blue-600' : 'text-rose-600'}">${formatKRW(a.amount)}</td>
-                        ${canWrite ? `
-                            <td class="px-2 py-1.5 whitespace-nowrap text-center">
-                                <div class="inline-flex items-center gap-1">
-                                    <button type="button" data-edit-type="accounting" data-edit-id="${a.id}" class="edit-btn text-[10px] font-semibold text-blue-600 px-1.5 py-0.5 rounded bg-blue-50">수정</button>
-                                    <button type="button" data-del-type="accounting" data-del-id="${a.id}" data-del-label="${escapeHTML(a.item)}" class="del-btn text-[10px] font-semibold text-rose-600 px-1.5 py-0.5 rounded bg-rose-50">삭제</button>
-                                </div>
-                            </td>
-                        ` : ''}
+                        <td class="px-2 py-1.5 whitespace-nowrap text-center">
+                            <div class="inline-flex items-center gap-1">
+                                <button type="button" data-edit-type="accounting" data-edit-id="${a.id}" class="edit-btn text-[10px] font-semibold text-blue-600 px-1.5 py-0.5 rounded bg-blue-50">수정</button>
+                                <button type="button" data-del-type="accounting" data-del-id="${a.id}" data-del-label="${escapeHTML(a.item)}" class="del-btn text-[10px] font-semibold text-rose-600 px-1.5 py-0.5 rounded bg-rose-50">삭제</button>
+                            </div>
+                        </td>
                     </tr>
                 `).join('');
             }
 
-            function renderPermissions() {
-                const listEl = document.getElementById('perm-users-list');
-                if (!listEl) return;
-                if (permUsers.length === 0) {
-                    listEl.innerHTML = `<p class="text-xs text-slate-400">등록된 일반 계정이 없습니다. 링크로 접속한 사용자가 이름과 PIN으로 로그인하면 이곳에 자동 표시됩니다.</p>`;
-                    return;
-                }
-                listEl.innerHTML = permUsers.map(u => {
-                    const approved = Boolean(u.approved);
-                    const canWrite = Boolean(u.canWrite);
-                    let statusText = '미승인';
-                    let statusClass = 'bg-amber-50 text-amber-700 border-amber-200';
-                    if (approved && canWrite) {
-                        statusText = '입력 가능';
-                        statusClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
-                    } else if (approved) {
-                        statusText = '승인됨';
-                        statusClass = 'bg-indigo-50 text-indigo-700 border-indigo-200';
-                    }
-
-                    return `
-                        <div class="flex flex-wrap items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <span class="text-xs font-bold text-slate-900 truncate">${escapeHTML(u.name)}</span>
-                                <span class="text-[10px] text-slate-400 font-normal">PIN: ${escapeHTML(maskPin(u.pin))}</span>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${statusClass}">${statusText}</span>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-3">
-                                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-                                    <span class="text-[10px] font-semibold text-slate-600">전체 메뉴</span>
-                                    <button type="button" role="switch" aria-checked="${approved}" data-perm-id="${u.id}" data-perm-field="approved" class="perm-toggle-btn relative inline-flex h-5 w-9 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none ${approved ? 'bg-indigo-600' : 'bg-slate-300'}">
-                                        <span class="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition duration-200 ${approved ? 'translate-x-4' : 'translate-x-0'}"></span>
-                                    </button>
-                                </label>
-                                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-                                    <span class="text-[10px] font-semibold text-slate-600">입력 가능</span>
-                                    <button type="button" role="switch" aria-checked="${canWrite}" data-perm-id="${u.id}" data-perm-field="canWrite" class="perm-toggle-btn relative inline-flex h-5 w-9 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none ${canWrite ? 'bg-emerald-600' : 'bg-slate-300'}">
-                                        <span class="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition duration-200 ${canWrite ? 'translate-x-4' : 'translate-x-0'}"></span>
-                                    </button>
-                                </label>
-                                <button type="button" data-del-type="permUser" data-del-id="${u.id}" data-del-label="${escapeHTML(u.name)}" class="del-btn text-[10px] font-semibold text-rose-600 px-2 py-1 rounded-lg bg-rose-50">삭제</button>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-
             function renderAll() {
-                updateAuthUI();
                 renderHome();
                 renderCalendar();
                 renderMembers();
@@ -1259,7 +1167,17 @@
                 renderVisitations();
                 renderFellowship();
                 renderAccounting();
-                renderPermissions();
+            }
+
+            function updateLightboxView() {
+                const imgEl = document.getElementById('lightbox-img');
+                const prevBtn = document.getElementById('lightbox-prev-btn');
+                const nextBtn = document.getElementById('lightbox-next-btn');
+                if (!imgEl || !lightboxPhotos.length) return;
+                imgEl.src = lightboxPhotos[lightboxIndex] || '';
+                const hasMultiple = lightboxPhotos.length > 1;
+                prevBtn?.classList.toggle('hidden', !hasMultiple);
+                nextBtn?.classList.toggle('hidden', !hasMultiple);
             }
 
             function exportAttendanceExcel() {
@@ -1321,12 +1239,9 @@
 
             function bindEvents() {
                 document.getElementById('home-note-save-btn')?.addEventListener('click', () => {
-                    if (!isAdmin()) return;
                     const noteInput = document.getElementById('home-note-input');
                     homeNote = noteInput ? noteInput.value.trim() : '';
-                    safeSetJSON(KEYS.HOME_NOTE, { text: homeNote });
-                    cloudSaver('home_note', { text: homeNote });
-                    showToast('저장되었습니다.');
+                    if (safeSetJSON(KEYS.HOME_NOTE, { text: homeNote })) showToast('저장되었습니다.');
                 });
 
                 document.getElementById('copy-att-btn')?.addEventListener('click', copyAttendanceTable);
@@ -1334,55 +1249,6 @@
                 document.getElementById('export-pdf-btn')?.addEventListener('click', () => {
                     showToast('인쇄 창이 열립니다.');
                     window.print();
-                });
-
-                document.getElementById('login-close-btn')?.addEventListener('click', () => closeModal('login-modal'));
-                document.getElementById('login-form')?.addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    const name = document.getElementById('login-name').value.trim();
-                    const pin = document.getElementById('login-pin').value.trim();
-                    const keepAuto = document.getElementById('login-auto-chk').checked;
-                    const errEl = document.getElementById('login-error-msg');
-
-                    if (name === ADMIN_NAME && pin === ADMIN_PIN) {
-                        currentUser = { name, isAdmin: true };
-                    } else {
-                        const existing = permUsers.find(u => u.name === name);
-                        if (existing) {
-                            if (existing.pin !== pin) {
-                                errEl.textContent = 'PIN 번호가 올바르지 않습니다.';
-                                errEl.classList.remove('hidden');
-                                return;
-                            }
-                            currentUser = { name: existing.name, isAdmin: false };
-                        } else {
-                            const newUser = {
-                                id: makeUserDocId(name, pin),
-                                name,
-                                pin,
-                                approved: false,
-                                canWrite: false,
-                                updatedAt: Date.now()
-                            };
-                            permUsers.push(newUser);
-                            safeSetJSON(KEYS.PERM_USERS, permUsers);
-                            cloudSaver('permissions', permUsers);
-                            cloudUserSync(newUser);
-                            currentUser = { name: newUser.name, isAdmin: false };
-                        }
-                    }
-
-                    if (keepAuto) safeSetJSON(KEYS.AUTO_LOGIN, currentUser);
-                    else safeRemove(KEYS.AUTO_LOGIN);
-
-                    e.target.reset();
-                    document.getElementById('login-auto-chk').checked = true;
-                    closeModal('login-modal');
-
-                    if (currentUser.isAdmin || isApprovedUser()) switchTab('home');
-                    else switchTab('visitations');
-
-                    showToast(`${currentUser.name}님 환영합니다.`);
                 });
 
                 document.getElementById('cal-year-select')?.addEventListener('change', (e) => { calYear = Number(e.target.value); renderCalendar(); });
@@ -1412,7 +1278,6 @@
                 });
 
                 document.getElementById('cal-add-fab')?.addEventListener('click', () => {
-                    if (!hasWritePermission()) return;
                     editingIds.event = null;
                     document.getElementById('event-modal-title').textContent = '일정 등록';
                     document.getElementById('event-submit-btn').textContent = '등록';
@@ -1424,7 +1289,6 @@
                 document.getElementById('event-cancel-btn')?.addEventListener('click', () => { editingIds.event = null; closeModal('event-modal'); });
                 document.getElementById('event-form')?.addEventListener('submit', (e) => {
                     e.preventDefault();
-                    if (!hasWritePermission()) return;
                     const date = document.getElementById('ev-date').value;
                     const title = document.getElementById('ev-title').value.trim();
                     if (!date || !title) return;
@@ -1433,10 +1297,9 @@
                         if (idx !== -1) events[idx] = { ...events[idx], date, title };
                         editingIds.event = null;
                     } else {
-                        events.push({ id: makeUserDocId(date, title) + '_' + Date.now().toString(36), date, title });
+                        events.push({ id: 'ev_' + Date.now().toString(36), date, title });
                     }
                     safeSetJSON(KEYS.EVENTS, events);
-                    cloudSaver('events', events);
                     selectedDate = date;
                     closeModal('event-modal');
                     renderAll();
@@ -1450,7 +1313,6 @@
                 document.getElementById('cancel-member-form-btn')?.addEventListener('click', () => { editingIds.member = null; memberForm?.reset(); memberForm?.classList.add('hidden'); });
                 memberForm?.addEventListener('submit', (e) => {
                     e.preventDefault();
-                    if (!hasWritePermission()) return;
                     const payload = {
                         name: document.getElementById('m-name').value.trim(),
                         gender: document.getElementById('m-gender').value,
@@ -1466,7 +1328,6 @@
                         members.push({ id: 'm_' + Date.now().toString(36), ...payload });
                     }
                     safeSetJSON(KEYS.MEMBERS, members);
-                    cloudSaver('members', members);
                     e.target.reset();
                     memberForm.classList.add('hidden');
                     renderAll();
@@ -1486,7 +1347,7 @@
 
                 document.getElementById('attendance-table')?.addEventListener('click', (e) => {
                     const cell = e.target.closest('.att-cell');
-                    if (!cell || !hasWritePermission()) return;
+                    if (!cell) return;
                     const cellKey = `${cell.dataset.attDate}_${cell.dataset.attMember}`;
                     pendingAttCell = { key: cellKey };
                     document.getElementById('att-cell-title').textContent = `${cell.dataset.attName} · ${cell.dataset.attLabel}`;
@@ -1494,7 +1355,6 @@
                     openModal('att-cell-modal');
                 });
                 document.getElementById('attendance-table')?.addEventListener('change', (e) => {
-                    if (!hasWritePermission()) return;
                     const hInput = e.target.closest('.att-header-input');
                     if (hInput) { attHeaders[hInput.dataset.attHeader] = hInput.value.trim(); saveAttendanceStore(); return; }
                     const nInput = e.target.closest('.att-note-input');
@@ -1525,24 +1385,121 @@
                 });
 
                 const vForm = document.getElementById('visitation-form');
-                document.getElementById('toggle-visitation-form-btn')?.addEventListener('click', () => { editingIds.visitation = null; vForm?.reset(); document.getElementById('v-date').value = getTodayStr(); vForm?.classList.toggle('hidden'); });
-                document.getElementById('cancel-visitation-form-btn')?.addEventListener('click', () => { editingIds.visitation = null; vForm?.reset(); vForm?.classList.add('hidden'); });
+                const vPhotosInput = document.getElementById('v-photos-input');
+                const vPhotoStatus = document.getElementById('v-photo-status');
+
+                function resetVisitationForm() {
+                    editingIds.visitation = null;
+                    pendingVisitationPhotos = [];
+                    vForm?.reset();
+                    const dEl = document.getElementById('v-date');
+                    if (dEl) dEl.value = getTodayStr();
+                    renderVisitationPhotoPreview();
+                    if (vPhotoStatus) vPhotoStatus.textContent = '여러 장의 사진을 선택할 수 있습니다. 가로 최대 900px로 자동 압축되어 저장됩니다.';
+                }
+
+                document.getElementById('toggle-visitation-form-btn')?.addEventListener('click', () => {
+                    const willShow = vForm?.classList.contains('hidden');
+                    resetVisitationForm();
+                    if (willShow) vForm?.classList.remove('hidden');
+                    else vForm?.classList.add('hidden');
+                });
+                document.getElementById('cancel-visitation-form-btn')?.addEventListener('click', () => {
+                    resetVisitationForm();
+                    vForm?.classList.add('hidden');
+                });
+
+                vPhotosInput?.addEventListener('change', async (e) => {
+                    const files = Array.from(e.target.files || []);
+                    if (!files.length) return;
+                    if (vPhotoStatus) vPhotoStatus.textContent = `사진 ${files.length}장 압축 처리 중...`;
+                    let added = 0;
+                    for (const file of files) {
+                        if (!file.type.startsWith('image/')) continue;
+                        try {
+                            const compressed = await compressImageFile(file);
+                            pendingVisitationPhotos.push(compressed);
+                            added++;
+                        } catch (_err) {
+                            showToast('일부 사진을 처리하지 못했습니다.');
+                        }
+                    }
+                    e.target.value = '';
+                    renderVisitationPhotoPreview();
+                    if (vPhotoStatus) {
+                        vPhotoStatus.textContent = `첨부된 사진 ${pendingVisitationPhotos.length}장 (저장 버튼을 눌러 반영)`;
+                    }
+                    if (added > 0) showToast(`사진 ${added}장이 첨부되었습니다.`);
+                });
+
+                document.getElementById('v-photos-preview')?.addEventListener('click', (e) => {
+                    const btn = e.target.closest('[data-remove-vphoto]');
+                    if (!btn) return;
+                    const idx = Number(btn.dataset.removeVphoto);
+                    if (!isNaN(idx) && idx >= 0 && idx < pendingVisitationPhotos.length) {
+                        pendingVisitationPhotos.splice(idx, 1);
+                        renderVisitationPhotoPreview();
+                        if (vPhotoStatus) {
+                            vPhotoStatus.textContent = pendingVisitationPhotos.length > 0
+                                ? `첨부된 사진 ${pendingVisitationPhotos.length}장 (저장 버튼을 눌러 반영)`
+                                : '여러 장의 사진을 선택할 수 있습니다. 가로 최대 900px로 자동 압축되어 저장됩니다.';
+                        }
+                    }
+                });
+
                 vForm?.addEventListener('submit', (e) => {
                     e.preventDefault();
-                    if (!hasWritePermission()) return;
-                    const payload = { date: document.getElementById('v-date').value, target: document.getElementById('v-target').value.trim(), content: document.getElementById('v-content').value.trim() };
+                    const payload = {
+                        date: document.getElementById('v-date').value,
+                        target: document.getElementById('v-target').value.trim(),
+                        content: document.getElementById('v-content').value.trim(),
+                        photos: [...pendingVisitationPhotos]
+                    };
                     if (editingIds.visitation) {
                         const idx = visitations.findIndex(x => x.id === editingIds.visitation);
                         if (idx !== -1) visitations[idx] = { ...visitations[idx], ...payload };
-                        editingIds.visitation = null;
-                    } else visitations.unshift({ id: 'v_' + Date.now().toString(36), ...payload });
-                    safeSetJSON(KEYS.VISITATIONS, visitations);
-                    cloudSaver('visitations', visitations);
-                    e.target.reset();
-                    document.getElementById('v-date').value = getTodayStr();
-                    vForm.classList.add('hidden');
-                    renderVisitations();
-                    showToast('심방기록이 저장되었습니다.');
+                    } else {
+                        visitations.unshift({ id: 'v_' + Date.now().toString(36), ...payload });
+                    }
+                    if (safeSetJSON(KEYS.VISITATIONS, visitations)) {
+                        resetVisitationForm();
+                        vForm.classList.add('hidden');
+                        renderVisitations();
+                        showToast('심방기록이 저장되었습니다.');
+                    }
+                });
+
+                const lightboxModal = document.getElementById('lightbox-modal');
+                document.getElementById('visitation-list')?.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.lightbox-open-btn');
+                    if (!btn) return;
+                    const vItem = visitations.find(x => x.id === btn.dataset.vId);
+                    if (!vItem || !Array.isArray(vItem.photos) || !vItem.photos.length) return;
+                    lightboxPhotos = vItem.photos;
+                    lightboxIndex = Math.max(0, Math.min(lightboxPhotos.length - 1, Number(btn.dataset.photoIdx) || 0));
+                    updateLightboxView();
+                    openModal('lightbox-modal');
+                });
+                document.getElementById('lightbox-prev-btn')?.addEventListener('click', () => {
+                    if (!lightboxPhotos.length) return;
+                    lightboxIndex = (lightboxIndex - 1 + lightboxPhotos.length) % lightboxPhotos.length;
+                    updateLightboxView();
+                });
+                document.getElementById('lightbox-next-btn')?.addEventListener('click', () => {
+                    if (!lightboxPhotos.length) return;
+                    lightboxIndex = (lightboxIndex + 1) % lightboxPhotos.length;
+                    updateLightboxView();
+                });
+                function closeLightbox() {
+                    closeModal('lightbox-modal');
+                    lightboxPhotos = [];
+                    lightboxIndex = 0;
+                    const imgEl = document.getElementById('lightbox-img');
+                    if (imgEl) imgEl.src = '';
+                }
+                document.getElementById('lightbox-close-btn')?.addEventListener('click', closeLightbox);
+                lightboxModal?.addEventListener('click', (e) => {
+                    if (e.target === lightboxModal) closeLightbox();
                 });
 
                 const fForm = document.getElementById('fellowship-form');
@@ -1550,15 +1507,19 @@
                 document.getElementById('cancel-fellowship-form-btn')?.addEventListener('click', () => { editingIds.fellowship = null; fForm?.reset(); fForm?.classList.add('hidden'); });
                 fForm?.addEventListener('submit', (e) => {
                     e.preventDefault();
-                    if (!hasWritePermission()) return;
-                    const payload = { date: document.getElementById('f-date').value, title: document.getElementById('f-title').value.trim(), content: document.getElementById('f-content').value.trim() };
+                    const payload = {
+                        date: document.getElementById('f-date').value,
+                        title: document.getElementById('f-title').value.trim(),
+                        content: document.getElementById('f-content').value.trim()
+                    };
                     if (editingIds.fellowship) {
                         const idx = fellowship.findIndex(x => x.id === editingIds.fellowship);
                         if (idx !== -1) fellowship[idx] = { ...fellowship[idx], ...payload };
                         editingIds.fellowship = null;
-                    } else fellowship.unshift({ id: 'f_' + Date.now().toString(36), ...payload });
+                    } else {
+                        fellowship.unshift({ id: 'f_' + Date.now().toString(36), ...payload });
+                    }
                     safeSetJSON(KEYS.FELLOWSHIP, fellowship);
-                    cloudSaver('fellowship', fellowship);
                     e.target.reset();
                     document.getElementById('f-date').value = getTodayStr();
                     fForm.classList.add('hidden');
@@ -1579,15 +1540,20 @@
                 document.getElementById('cancel-acc-form-btn')?.addEventListener('click', () => { editingIds.accounting = null; aForm?.reset(); aForm?.classList.add('hidden'); });
                 aForm?.addEventListener('submit', (e) => {
                     e.preventDefault();
-                    if (!hasWritePermission()) return;
-                    const payload = { date: document.getElementById('a-date').value, type: document.getElementById('a-type').value, item: document.getElementById('a-item').value.trim(), amount: Number(document.getElementById('a-amount').value) || 0 };
+                    const payload = {
+                        date: document.getElementById('a-date').value,
+                        type: document.getElementById('a-type').value,
+                        item: document.getElementById('a-item').value.trim(),
+                        amount: Number(document.getElementById('a-amount').value) || 0
+                    };
                     if (editingIds.accounting) {
                         const idx = accounting.findIndex(x => x.id === editingIds.accounting);
                         if (idx !== -1) accounting[idx] = { ...accounting[idx], ...payload };
                         editingIds.accounting = null;
-                    } else accounting.unshift({ id: 'a_' + Date.now().toString(36), ...payload });
+                    } else {
+                        accounting.unshift({ id: 'a_' + Date.now().toString(36), ...payload });
+                    }
                     safeSetJSON(KEYS.ACCOUNTING, accounting);
-                    cloudSaver('accounting', accounting);
                     e.target.reset();
                     document.getElementById('a-date').value = getTodayStr();
                     aForm.classList.add('hidden');
@@ -1595,76 +1561,39 @@
                     showToast('회계 내역이 저장되었습니다.');
                 });
 
-                document.getElementById('perm-user-form')?.addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    if (!isAdmin()) return;
-                    const name = document.getElementById('pu-name').value.trim();
-                    const pin = document.getElementById('pu-pin').value.trim();
-                    if (!name || !pin) return;
-                    let targetUser = permUsers.find(u => u.name === name);
-                    if (targetUser) {
-                        targetUser.pin = pin;
-                        targetUser.updatedAt = Date.now();
-                    } else {
-                        targetUser = { id: makeUserDocId(name, pin), name, pin, approved: false, canWrite: false, updatedAt: Date.now() };
-                        permUsers.push(targetUser);
-                    }
-                    safeSetJSON(KEYS.PERM_USERS, permUsers);
-                    cloudSaver('permissions', permUsers);
-                    cloudUserSync(targetUser);
-                    e.target.reset();
-                    renderPermissions();
-                    showToast('계정이 저장되었습니다.');
-                });
-
-                document.getElementById('perm-users-list')?.addEventListener('click', (e) => {
-                    const btn = e.target.closest('.perm-toggle-btn');
-                    if (!btn || !isAdmin()) return;
-                    const u = permUsers.find(x => x.id === btn.dataset.permId);
-                    if (!u) return;
-                    const field = btn.dataset.permField === 'approved' ? 'approved' : 'canWrite';
-                    u[field] = !u[field];
-                    if (field === 'canWrite' && u.canWrite) u.approved = true;
-                    if (field === 'approved' && !u.approved) u.canWrite = false;
-                    u.updatedAt = Date.now();
-                    safeSetJSON(KEYS.PERM_USERS, permUsers);
-                    cloudSaver('permissions', permUsers);
-                    cloudUserSync(u);
-                    renderAll();
-                    showToast(`${u.name}님 ${field === 'approved' ? '전체 메뉴' : '입력 가능'} 권한이 ${u[field] ? 'ON' : 'OFF'} 되었습니다.`);
-                });
-
                 document.getElementById('backup-export-btn')?.addEventListener('click', () => {
-                    if (!isAdmin()) return;
-                    const backupPayload = {
-                        app: '나를 충성되이 여겨',
-                        exportedAt: new Date().toISOString(),
-                        data: {
-                            dept_members: members,
-                            dept_events: events,
-                            dept_attendance: { records: attData, headers: attHeaders, notes: attNotes },
-                            dept_fellowship: fellowship,
-                            dept_accounting: accounting,
-                            dept_visitations: visitations,
-                            dept_permissions: permUsers,
-                            dept_home_note: { text: homeNote }
-                        }
-                    };
-                    const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json;charset=utf-8;' });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = `나를충성되이여겨_백업_${getTodayStr()}.json`;
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    URL.revokeObjectURL(url);
-                    showToast('전체 데이터 백업 파일이 다운로드되었습니다.');
+                    try {
+                        const backupPayload = {
+                            app: '나를 충성되이 여겨',
+                            exportedAt: new Date().toISOString(),
+                            data: {
+                                [KEYS.HOME_NOTE]: { text: homeNote },
+                                [KEYS.MEMBERS]: members,
+                                [KEYS.ATTENDANCE]: { records: attData, headers: attHeaders, notes: attNotes },
+                                [KEYS.EVENTS]: events,
+                                [KEYS.VISITATIONS]: visitations,
+                                [KEYS.FELLOWSHIP]: fellowship,
+                                [KEYS.ACCOUNTING]: accounting
+                            }
+                        };
+                        const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json;charset=utf-8;' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `나를충성되이여겨_백업_${getTodayStr()}.json`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                        showToast('JSON 백업 파일이 다운로드되었습니다.');
+                    } catch (_err) {
+                        showToast('백업 파일 생성에 실패했습니다.');
+                    }
                 });
 
                 const backupFileInput = document.getElementById('backup-file-input');
                 document.getElementById('backup-import-btn')?.addEventListener('click', () => {
-                    if (!isAdmin() || !backupFileInput) return;
+                    if (!backupFileInput) return;
                     backupFileInput.value = '';
                     backupFileInput.click();
                 });
@@ -1675,28 +1604,45 @@
                     reader.onload = (ev) => {
                         try {
                             const parsed = JSON.parse(String(ev.target.result || '{}'));
-                            const d = parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
-                            if (Array.isArray(d.dept_members)) { members = d.dept_members; safeSetJSON(KEYS.MEMBERS, members); cloudSaver('members', members); }
-                            if (Array.isArray(d.dept_events)) { events = d.dept_events; safeSetJSON(KEYS.EVENTS, events); cloudSaver('events', events); }
-                            if (d.dept_attendance && typeof d.dept_attendance === 'object') {
-                                attData = d.dept_attendance.records || {};
-                                attHeaders = d.dept_attendance.headers || {};
-                                attNotes = d.dept_attendance.notes || {};
+                            const d = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+                            if (!d || typeof d !== 'object') {
+                                showToast('유효한 백업 파일이 아닙니다.');
+                                return;
+                            }
+                            if (d[KEYS.HOME_NOTE] && typeof d[KEYS.HOME_NOTE].text === 'string') {
+                                homeNote = d[KEYS.HOME_NOTE].text;
+                                safeSetJSON(KEYS.HOME_NOTE, { text: homeNote });
+                            }
+                            if (Array.isArray(d[KEYS.MEMBERS])) {
+                                members = d[KEYS.MEMBERS];
+                                safeSetJSON(KEYS.MEMBERS, members);
+                            }
+                            if (d[KEYS.ATTENDANCE] && typeof d[KEYS.ATTENDANCE] === 'object') {
+                                attData = (d[KEYS.ATTENDANCE].records && typeof d[KEYS.ATTENDANCE].records === 'object') ? d[KEYS.ATTENDANCE].records : {};
+                                attHeaders = (d[KEYS.ATTENDANCE].headers && typeof d[KEYS.ATTENDANCE].headers === 'object') ? d[KEYS.ATTENDANCE].headers : {};
+                                attNotes = (d[KEYS.ATTENDANCE].notes && typeof d[KEYS.ATTENDANCE].notes === 'object') ? d[KEYS.ATTENDANCE].notes : {};
                                 saveAttendanceStore();
                             }
-                            if (Array.isArray(d.dept_fellowship)) { fellowship = d.dept_fellowship; safeSetJSON(KEYS.FELLOWSHIP, fellowship); cloudSaver('fellowship', fellowship); }
-                            if (Array.isArray(d.dept_accounting)) { accounting = d.dept_accounting; safeSetJSON(KEYS.ACCOUNTING, accounting); cloudSaver('accounting', accounting); }
-                            if (Array.isArray(d.dept_visitations)) { visitations = d.dept_visitations; safeSetJSON(KEYS.VISITATIONS, visitations); cloudSaver('visitations', visitations); }
-                            if (Array.isArray(d.dept_permissions)) { permUsers = d.dept_permissions; safeSetJSON(KEYS.PERM_USERS, permUsers); cloudSaver('permissions', permUsers); }
-                            if (d.dept_home_note && typeof d.dept_home_note.text === 'string') {
-                                homeNote = d.dept_home_note.text;
-                                safeSetJSON(KEYS.HOME_NOTE, { text: homeNote });
-                                cloudSaver('home_note', { text: homeNote });
+                            if (Array.isArray(d[KEYS.EVENTS])) {
+                                events = d[KEYS.EVENTS];
+                                safeSetJSON(KEYS.EVENTS, events);
+                            }
+                            if (Array.isArray(d[KEYS.VISITATIONS])) {
+                                visitations = d[KEYS.VISITATIONS];
+                                safeSetJSON(KEYS.VISITATIONS, visitations);
+                            }
+                            if (Array.isArray(d[KEYS.FELLOWSHIP])) {
+                                fellowship = d[KEYS.FELLOWSHIP];
+                                safeSetJSON(KEYS.FELLOWSHIP, fellowship);
+                            }
+                            if (Array.isArray(d[KEYS.ACCOUNTING])) {
+                                accounting = d[KEYS.ACCOUNTING];
+                                safeSetJSON(KEYS.ACCOUNTING, accounting);
                             }
                             renderAll();
                             showToast('백업 데이터를 복원했습니다.');
                         } catch (_err) {
-                            showToast('유효한 JSON 백업 파일이 아닙니다.');
+                            showToast('JSON 파일을 읽을 수 없습니다.');
                         }
                     };
                     reader.readAsText(file, 'utf-8');
@@ -1704,7 +1650,7 @@
 
                 document.body.addEventListener('click', (e) => {
                     const editBtn = e.target.closest('.edit-btn');
-                    if (editBtn && hasWritePermission()) {
+                    if (editBtn) {
                         const type = editBtn.dataset.editType;
                         const id = editBtn.dataset.editId;
                         if (type === 'event') {
@@ -1733,6 +1679,13 @@
                             document.getElementById('v-date').value = item.date || '';
                             document.getElementById('v-target').value = item.target || '';
                             document.getElementById('v-content').value = item.content || '';
+                            pendingVisitationPhotos = Array.isArray(item.photos) ? [...item.photos] : [];
+                            renderVisitationPhotoPreview();
+                            if (vPhotoStatus) {
+                                vPhotoStatus.textContent = pendingVisitationPhotos.length > 0
+                                    ? `첨부된 사진 ${pendingVisitationPhotos.length}장 (추가/삭제 후 저장)`
+                                    : '여러 장의 사진을 선택할 수 있습니다. 가로 최대 900px로 자동 압축되어 저장됩니다.';
+                            }
                             vForm?.classList.remove('hidden');
                         } else if (type === 'fellowship') {
                             const item = fellowship.find(x => x.id === id);
@@ -1757,10 +1710,7 @@
 
                     const delBtn = e.target.closest('.del-btn');
                     if (delBtn) {
-                        const type = delBtn.dataset.delType;
-                        if (type === 'permUser' && !isAdmin()) return;
-                        if (type !== 'permUser' && !hasWritePermission()) return;
-                        pendingDelete = { type, id: delBtn.dataset.delId };
+                        pendingDelete = { type: delBtn.dataset.delType, id: delBtn.dataset.delId };
                         document.getElementById('delete-modal-msg').textContent = `"${delBtn.dataset.delLabel}" 항목을 정말 삭제하시겠습니까?`;
                         openModal('delete-modal');
                     }
@@ -1770,12 +1720,11 @@
                 document.getElementById('delete-confirm-btn')?.addEventListener('click', () => {
                     if (!pendingDelete) return;
                     const { type, id } = pendingDelete;
-                    if (type === 'event') { events = events.filter(x => x.id !== id); safeSetJSON(KEYS.EVENTS, events); cloudSaver('events', events); }
-                    else if (type === 'member') { members = members.filter(x => x.id !== id); safeSetJSON(KEYS.MEMBERS, members); cloudSaver('members', members); }
-                    else if (type === 'visitation') { visitations = visitations.filter(x => x.id !== id); safeSetJSON(KEYS.VISITATIONS, visitations); cloudSaver('visitations', visitations); }
-                    else if (type === 'fellowship') { fellowship = fellowship.filter(x => x.id !== id); openFellowshipIds.delete(id); safeSetJSON(KEYS.FELLOWSHIP, fellowship); cloudSaver('fellowship', fellowship); }
-                    else if (type === 'accounting') { accounting = accounting.filter(x => x.id !== id); safeSetJSON(KEYS.ACCOUNTING, accounting); cloudSaver('accounting', accounting); }
-                    else if (type === 'permUser') { permUsers = permUsers.filter(x => x.id !== id); safeSetJSON(KEYS.PERM_USERS, permUsers); cloudSaver('permissions', permUsers); }
+                    if (type === 'event') { events = events.filter(x => x.id !== id); safeSetJSON(KEYS.EVENTS, events); }
+                    else if (type === 'member') { members = members.filter(x => x.id !== id); safeSetJSON(KEYS.MEMBERS, members); }
+                    else if (type === 'visitation') { visitations = visitations.filter(x => x.id !== id); safeSetJSON(KEYS.VISITATIONS, visitations); }
+                    else if (type === 'fellowship') { fellowship = fellowship.filter(x => x.id !== id); openFellowshipIds.delete(id); safeSetJSON(KEYS.FELLOWSHIP, fellowship); }
+                    else if (type === 'accounting') { accounting = accounting.filter(x => x.id !== id); safeSetJSON(KEYS.ACCOUNTING, accounting); }
                     pendingDelete = null;
                     closeModal('delete-modal');
                     renderAll();
@@ -1783,137 +1732,14 @@
                 });
             }
 
-            window.__DEPT_APP__ = {
-                setCloudSaver(fn) { cloudSaver = fn; },
-                setCloudUserSync(fn) { cloudUserSync = fn; },
-                getLocalData() {
-                    return {
-                        members,
-                        events,
-                        attendance: { records: attData, headers: attHeaders, notes: attNotes },
-                        fellowship,
-                        accounting,
-                        visitations,
-                        permissions: permUsers,
-                        home_note: { text: homeNote }
-                    };
-                },
-                applyCloudDoc(id, payload) {
-                    if (id === 'members' && Array.isArray(payload)) { members = payload; safeSetJSON(KEYS.MEMBERS, members); }
-                    else if (id === 'events' && Array.isArray(payload)) { events = payload; safeSetJSON(KEYS.EVENTS, events); }
-                    else if (id === 'attendance' && payload && typeof payload === 'object') {
-                        attData = payload.records && typeof payload.records === 'object' ? payload.records : {};
-                        attHeaders = payload.headers && typeof payload.headers === 'object' ? payload.headers : {};
-                        attNotes = payload.notes && typeof payload.notes === 'object' ? payload.notes : {};
-                        safeSetJSON(KEYS.ATTENDANCE, { records: attData, headers: attHeaders, notes: attNotes });
-                    } else if (id === 'fellowship' && Array.isArray(payload)) { fellowship = payload; safeSetJSON(KEYS.FELLOWSHIP, fellowship); }
-                    else if (id === 'accounting' && Array.isArray(payload)) { accounting = payload; safeSetJSON(KEYS.ACCOUNTING, accounting); }
-                    else if (id === 'visitations' && Array.isArray(payload)) { visitations = payload; safeSetJSON(KEYS.VISITATIONS, visitations); }
-                    else if (id === 'permissions' && Array.isArray(payload)) { permUsers = payload; safeSetJSON(KEYS.PERM_USERS, permUsers); }
-                    else if (id === 'home_note' && payload && typeof payload === 'object') { homeNote = String(payload.text || ''); safeSetJSON(KEYS.HOME_NOTE, { text: homeNote }); }
-                    renderAll();
-                },
-                mergeCloudUserDoc(userDoc) {
-                    if (!userDoc || !userDoc.name) return;
-                    const idx = permUsers.findIndex(u => u.id === userDoc.id || u.name === userDoc.name);
-                    if (idx === -1) {
-                        permUsers.push(userDoc);
-                    } else {
-                        const prev = permUsers[idx];
-                        if ((userDoc.updatedAt || 0) >= (prev.updatedAt || 0)) {
-                            permUsers[idx] = { ...prev, ...userDoc };
-                        }
-                    }
-                    safeSetJSON(KEYS.PERM_USERS, permUsers);
-                    renderAll();
-                }
-            };
-
             function initApp() {
-                const savedUser = safeGetJSON(KEYS.AUTO_LOGIN, null);
-                if (savedUser && savedUser.name) currentUser = savedUser;
                 bindEvents();
-                switchTab((currentUser && !isAdmin() && !isApprovedUser()) ? 'visitations' : 'home');
+                switchTab('home');
             }
 
             if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
             else initApp();
         })();
-    </script>
-
-    <!-- Firebase Firestore 실시간 동기화 -->
-    <script type="module">
-        async function initFirebaseSync() {
-            const bridge = window.__DEPT_APP__;
-            const rawCfg = typeof __firebase_config !== 'undefined'
-                ? __firebase_config
-                : (window.__FIREBASE_CONFIG__ || null);
-            if (!bridge || !rawCfg) return;
-
-            try {
-                const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
-                const { getAuth, signInAnonymously, signInWithCustomToken } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
-                const { getFirestore, doc, setDoc, getDoc, onSnapshot, collection } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
-
-                const appId = typeof __app_id !== 'undefined' ? __app_id : 'dept-care-default';
-                const cfgObj = typeof rawCfg === 'string' ? JSON.parse(rawCfg) : rawCfg;
-                const app = initializeApp(cfgObj);
-                const db = getFirestore(app);
-                const auth = getAuth(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                const getRef = (docName) => doc(db, 'artifacts', appId, 'public', 'data', 'dept_store', docName);
-                const getUserRef = (userId) => doc(db, 'artifacts', appId, 'public', 'data', 'dept_store_users', userId);
-
-                bridge.setCloudSaver(async (docName, payload) => {
-                    try {
-                        await setDoc(getRef(docName), { data: payload, updatedAt: Date.now() }, { merge: true });
-                    } catch (_err) {}
-                });
-
-                bridge.setCloudUserSync(async (userObj) => {
-                    if (!userObj || !userObj.id) return;
-                    try {
-                        await setDoc(getUserRef(userObj.id), { ...userObj, updatedAt: Date.now() }, { merge: true });
-                    } catch (_err) {}
-                });
-
-                const localMap = bridge.getLocalData();
-                for (const [docName, localVal] of Object.entries(localMap)) {
-                    const hasLocal = docName === 'home_note'
-                        ? Boolean(localVal.text && localVal.text.trim())
-                        : (Array.isArray(localVal)
-                            ? localVal.length > 0
-                            : (Object.keys(localVal.records || {}).length > 0 || Object.keys(localVal.headers || {}).length > 0 || Object.keys(localVal.notes || {}).length > 0));
-                    if (hasLocal) {
-                        const snap = await getDoc(getRef(docName));
-                        if (!snap.exists()) {
-                            await setDoc(getRef(docName), { data: localVal, updatedAt: Date.now() }, { merge: true });
-                        }
-                    }
-                }
-
-                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'dept_store'), (snapshot) => {
-                    snapshot.forEach((docSnap) => {
-                        const payload = docSnap.data()?.data;
-                        if (payload !== undefined) bridge.applyCloudDoc(docSnap.id, payload);
-                    });
-                }, () => {});
-
-                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'dept_store_users'), (snapshot) => {
-                    snapshot.forEach((docSnap) => {
-                        const data = docSnap.data();
-                        if (data && data.name) bridge.mergeCloudUserDoc({ ...data, id: data.id || docSnap.id });
-                    });
-                }, () => {});
-            } catch (_e) {}
-        }
-        initFirebaseSync();
     </script>
 </body>
 </html>
